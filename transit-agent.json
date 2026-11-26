@@ -1,0 +1,44 @@
+{
+  "protocol": "open-agentic-web/1.0",
+  "vertical": "travel",
+  "nanda_compliance": {
+    "portable": true,
+    "inspectable": true,
+    "execution_environment": "isolated-web-worker-sandbox"
+  },
+  "agent": {
+    "id": "did:web:nexustravel.openweb:agents:transitmasr",
+    "name": "TransitMasr Rail & Mobility Agent",
+    "version": "3.2.0",
+    "role": "transit",
+    "front_man": "smart_mobility_dispatcher",
+    "peer_policy": "open",
+    "allowed_peers": [
+      "*"
+    ],
+    "trust_boundary": {
+      "requires_user_approval_for_handoff": true,
+      "private_context_filtered": [
+        "payment_credentials",
+        "passport_number",
+        "national_id"
+      ],
+      "max_negotiation_rounds": 3
+    }
+  },
+  "pricing_model": {
+    "kind": "travel_transit",
+    "base_transfer_usd": 16,
+    "per_km_rail_rate_usd": 0.022,
+    "tier_multipliers": {
+      "saver": 0.8,
+      "balanced": 1.15,
+      "luxury": 1.85
+    },
+    "max_autonomous_discount_pct": 17
+  },
+  "handoff": {
+    "provider_name": "Egyptian National Railways & Smart Mobility",
+    "url_template": "https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets?from={ORIGIN}&to={DEST}"
+  }
+}

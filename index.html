@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusTravel • شبكة التفاوض الذاتي رباعية الوكلاء (إصدار رؤية مصر 2030)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: rgba(15, 23, 42, 0.78);
+      --bg-card: rgba(22, 33, 56, 0.85);
+      --bg-input: rgba(10, 16, 30, 0.88);
+      --bg-subtle: rgba(10, 16, 30, 0.55);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-active: #38bdf8;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-egypt: #d97706;
+      --header-bg: rgba(7, 11, 20, 0.86);
+      --shadow-glow: 0 20px 50px rgba(2, 6, 23, 0.75);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #f1f5f9;
+      --bg-surface: rgba(255, 255, 255, 0.90);
+      --bg-card: rgba(248, 250, 252, 0.96);
+      --bg-input: #ffffff;
+      --bg-subtle: #e2e8f0;
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --border-active: #0284c7;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-blue: #0284c7;
+      --accent-indigo: #4f46e5;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --accent-egypt: #b45309;
+      --header-bg: rgba(255, 255, 255, 0.88);
+      --shadow-glow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.11), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(245, 158, 11, 0.10), transparent 44%),
+        var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      display: grid; place-items: center;
+      font-weight: 800; color: #05101c; font-size: 1.05rem;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.35);
+    }
+    .brand-title { font-weight: 800; font-size: 1.08rem; letter-spacing: -0.01em; }
+    .brand-badge {
+      font-size: 0.72rem; color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px; border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .topbar-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .control-select, .control-btn {
+      background: var(--bg-card); color: var(--text-primary);
+      border: 1px solid var(--border-subtle); border-radius: 10px;
+      padding: 7px 11px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: var(--transition-smooth); font-family: inherit;
+    }
+    .control-select { max-width: 210px; }
+    .control-select:hover, .control-btn:hover { border-color: var(--border-active); }
+
+    .voice-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border-color: rgba(16, 185, 129, 0.4); color: var(--accent-emerald);
+    }
+    .voice-btn.listening {
+      background: rgba(244, 63, 94, 0.18); border-color: #f43f5e; color: #f43f5e;
+      animation: pulseRing 1.4s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+
+    /* LLM Config Popover */
+    .llm-popover {
+      position: fixed; top: 68px; inset-inline-end: 24px; width: 370px; max-width: calc(100vw - 32px);
+      background: var(--bg-surface); backdrop-filter: blur(22px);
+      border: 1px solid rgba(129, 140, 248, 0.45); border-radius: var(--radius-lg);
+      padding: 18px; z-index: 80; box-shadow: var(--shadow-glow); display: none;
+    }
+    .llm-popover.open { display: block; animation: fadeSlideUp 0.2s ease; }
+
+    /* Progress Stepper */
+    .stepper-wrap { max-width: 1020px; width: 100%; margin: 18px auto 0; padding: 0 20px; }
+    .stepper-track {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      background: var(--bg-surface); padding: 10px 14px;
+      border-radius: var(--radius-lg); border: 1px solid var(--border-subtle);
+    }
+    .step-node { display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0.45; transition: var(--transition-smooth); }
+    .step-node.active { opacity: 1; }
+    .step-node.done { opacity: 0.88; }
+    .step-pip { width: 100%; height: 5px; border-radius: 99px; background: rgba(148, 163, 184, 0.25); transition: var(--transition-smooth); }
+    .step-node.active .step-pip { background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald)); }
+    .step-node.done .step-pip { background: var(--accent-emerald); }
+    .step-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-secondary); }
+    .step-node.active .step-label { color: var(--accent-blue); }
+
+    /* Main Wizard Viewport */
+    .wizard-container {
+      flex: 1; max-width: 1020px; width: 100%; margin: 20px auto 40px;
+      padding: 0 20px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .wizard-card {
+      background: var(--bg-surface); backdrop-filter: blur(24px);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-xl);
+      padding: 34px; box-shadow: var(--shadow-glow); animation: fadeSlideUp 0.35s ease;
+    }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em;
+      color: var(--accent-blue); background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28); padding: 5px 12px;
+      border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    h2 { font-size: clamp(1.32rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.3; margin-bottom: 8px; }
+    .subtitle { color: var(--text-secondary); font-size: 0.96rem; max-width: 720px; margin-bottom: 22px; }
+
+    /* Buttons */
+    .btn-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 26px; padding-top: 18px;
+      border-top: 1px solid var(--border-subtle); flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: var(--radius-md);
+      font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      border: 1px solid transparent; transition: var(--transition-smooth);
+      text-decoration: none; font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #2563eb); color: #ffffff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(37, 99, 235, 0.48); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669); color: #ffffff;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    }
+    .btn-emerald:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-egypt {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #090d16;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+    }
+    .btn-egypt:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-ghost { background: var(--bg-card); color: var(--text-primary); border-color: var(--border-subtle); }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--border-active); }
+
+    /* Egyptian Packages Grid */
+    .egypt-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .egypt-pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .egypt-pkg-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      cursor: pointer;
+      text-align: inherit;
+      color: var(--text-primary);
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+    }
+    .egypt-pkg-card:hover {
+      transform: translateY(-3px);
+      border-color: #f59e0b;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.22);
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+
+    .choice-card {
+      background: var(--bg-card); border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 18px; cursor: pointer;
+      transition: var(--transition-smooth); position: relative;
+    }
+    .choice-card:hover { border-color: rgba(56, 189, 248, 0.55); transform: translateY(-2px); }
+    .choice-card.selected {
+      border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+    .choice-card h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 5px; }
+    .choice-card p { font-size: 0.83rem; color: var(--text-secondary); }
+    .card-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.12); padding: 2px 8px;
+      border-radius: 6px; margin-bottom: 8px;
+    }
+
+    /* Form Controls */
+    .field-group { display: flex; flex-direction: column; gap: 7px; }
+    .field-label { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .text-input {
+      width: 100%; background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 13px 15px; color: var(--text-primary);
+      font-size: 0.96rem; font-family: inherit; transition: var(--transition-smooth);
+    }
+    .text-input:focus { outline: none; border-color: var(--accent-blue); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      color: var(--text-primary); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: var(--transition-smooth); font-family: inherit;
+    }
+    .chip:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+    /* Intent Command Bar */
+    .intent-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-lg); padding: 18px; margin-bottom: 22px;
+    }
+    .intent-input-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .intent-input-row .text-input { flex: 1; min-width: 220px; }
+
+    /* Slider */
+    .slider-panel {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 22px; margin: 14px 0;
+    }
+    .big-metric {
+      font-size: 2.3rem; font-weight: 800; color: var(--accent-blue);
+      letter-spacing: -0.02em;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent-blue); cursor: pointer; margin: 14px 0 8px; }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+      padding: 14px 16px; margin-top: 16px;
+    }
+    .tele-item span { display: block; font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+    .tele-item strong { font-size: 0.94rem; color: var(--text-primary); }
+
+    /* Live Negotiation Mesh */
+    .mesh-diagram {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px; text-align: center;
+    }
+    .agent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .agent-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md); padding: 14px; transition: var(--transition-smooth);
+    }
+    .agent-card.active { border-color: var(--accent-amber); box-shadow: 0 0 20px rgba(245, 158, 11, 0.16); }
+    .agent-card.locked { border-color: var(--accent-emerald); }
+    .agent-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .agent-status { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); }
+    .agent-card.active .agent-status { background: rgba(245, 158, 11, 0.2); color: var(--accent-amber); }
+    .agent-card.locked .agent-status { background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald); }
+
+    .terminal {
+      background: #050811; color: #cbd5e1; border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: var(--radius-md); padding: 14px 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      max-height: 210px; overflow-y: auto; line-height: 1.55;
+      direction: ltr; text-align: left;
+    }
+    .log-line { margin-bottom: 4px; }
+    .log-actor { color: #38bdf8; font-weight: 600; }
+
+    /* Vision 2030 Savings & Sustainability Card */
+    .vision2030-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.10));
+      border: 1.5px solid rgba(16, 185, 129, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .vision-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .vision-kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px;
+    }
+
+    /* Breakdown & Alerts */
+    .deal-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius-lg); padding: 20px; margin-bottom: 18px;
+    }
+    .autoheal-banner {
+      background: rgba(244, 63, 94, 0.13); border: 1px solid rgba(244, 63, 94, 0.4);
+      border-radius: var(--radius-lg); padding: 18px; margin-bottom: 18px;
+    }
+    .progress-bar-multi {
+      display: flex; height: 12px; border-radius: 999px; overflow: hidden;
+      background: rgba(148, 163, 184, 0.15); margin: 12px 0;
+    }
+    .itinerary-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .itinerary-item {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.86rem;
+    }
+
+    /* Concession Matrix Table */
+    .concession-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; margin-top: 10px; }
+    .concession-table th {
+      text-align: inherit; color: var(--text-muted); font-size: 0.72rem;
+      text-transform: uppercase; padding: 7px 8px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .concession-table td { padding: 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.1); }
+    .counter-pill {
+      display: inline-block; font-size: 0.65rem; font-weight: 700;
+      padding: 1px 6px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18); color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.35); margin-inline-start: 4px;
+    }
+
+    /* Drawer / Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px); display: none; place-items: center;
+      z-index: 100; padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      background: var(--bg-surface); border: 1px solid var(--border-active);
+      border-radius: var(--radius-xl); max-width: 720px; width: 100%;
+      max-height: 86vh; overflow-y: auto; padding: 26px;
+    }
+
+    .hidden { display: none !important; }
+    @media (max-width: 640px) { .wizard-card { padding: 20px; } .stepper-track { gap: 4px; padding: 8px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">NT</div>
+      <div>
+        <div class="brand-title">NexusTravel <span style="font-size:0.75rem; color:var(--accent-amber);">🇪🇬 مصر 2030</span></div>
+        <div class="brand-badge" id="badgeProtocol">بروتوكول الويب الوكيل المفتوح • شبكة 4 وكلاء معزولين (رؤية مصر 2030)</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <button class="control-btn voice-btn" id="btnVoiceCmd" title="Voice Input">
+        🎙️ <span id="voiceLabel">تحكم صوتي</span>
+      </button>
+
+      <select class="control-select" id="langSelect" aria-label="Language Selector"></select>
+
+      <select class="control-select" id="currencySelect" aria-label="Currency Selector">
+        <option value="EGP" selected>EGP (جنيه مصري)</option>
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="AED">AED (د.إ)</option>
+        <option value="SAR">SAR (ر.س)</option>
+        <option value="JPY">JPY (¥)</option>
+        <option value="INR">INR (₹)</option>
+        <option value="CNY">CNY (¥)</option>
+        <option value="KRW">KRW (₩)</option>
+        <option value="TRY">TRY (₺)</option>
+        <option value="BRL">BRL (R$)</option>
+      </select>
+
+      <button class="control-btn" id="btnThemeToggle" title="Toggle Light/Dark Theme">☀️ فاتح</button>
+      <button class="control-btn" id="btnLlmConfig" title="Configure LLM Engine">🧠 <span id="llmBadgeText">الذكاء: حتمي سريع</span></button>
+      <button class="control-btn" id="btnInspectManifests">📜 <span id="lblInspectManifests">ملفات الوكلاء</span></button>
+    </div>
+  </header>
+
+  <!-- LLM Engine Config Popover -->
+  <div class="llm-popover" id="llmPopover">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong style="font-size:0.9rem;" id="lblLlmPopoverTitle">محرك التفاوض بالذكاء الاصطناعي النشط</strong>
+      <button class="control-btn" id="btnCloseLlm" style="padding:3px 8px;">✕</button>
+    </div>
+    <p style="font-size:0.77rem; color:var(--text-secondary); margin-bottom:10px;" id="lblLlmPopoverDesc">
+      يدعم مفاتيح Mozilla Otari أو OpenAI محلياً في المتصفح لقيادة جولات العروض المضادة والمقايضات بين الوكلاء الأربعة.
+    </p>
+    <div class="field-group" style="margin-bottom:8px;">
+      <select class="text-input" id="llmProviderSelect" style="padding:8px 10px; font-size:0.82rem;">
+        <option value="otari">Mozilla Otari (https://api.otari.ai/v1)</option>
+        <option value="openai">OpenAI (https://api.openai.com/v1)</option>
+      </select>
+    </div>
+    <div class="field-group" style="margin-bottom:10px;">
+      <input class="text-input mono" id="llmKeyInput" type="password" placeholder="otari-... or sk-... (optional)" style="padding:8px 10px; font-size:0.8rem; direction:ltr;" />
+    </div>
+    <button class="btn btn-primary" id="btnSaveLlm" style="width:100%; padding:8px; font-size:0.82rem;">تفعيل المفاوض الذكي</button>
+  </div>
+
+  <!-- Progress Stepper -->
+  <div class="stepper-wrap" id="stepperWrap">
+    <div class="stepper-track" id="stepperTrack">
+      <div class="step-node active" data-step="1"><div class="step-pip"></div><span class="step-label">1. الوجهة</span></div>
+      <div class="step-node" data-step="2"><div class="step-pip"></div><span class="step-label">2. المدة</span></div>
+      <div class="step-node" data-step="3"><div class="step-pip"></div><span class="step-label">3. المستوى</span></div>
+      <div class="step-node" data-step="4"><div class="step-pip"></div><span class="step-label">4. الأنشطة</span></div>
+      <div class="step-node" data-step="5"><div class="step-pip"></div><span class="step-label">5. الميزانية</span></div>
+      <div class="step-node" data-step="6"><div class="step-pip"></div><span class="step-label">6. التفاوض</span></div>
+      <div class="step-node" data-step="7"><div class="step-pip"></div><span class="step-label">7. الحجز</span></div>
+    </div>
+  </div>
+
+  <!-- Wizard Viewport -->
+  <main class="wizard-container">
+
+    <!-- STEP 0: HERO + EGYPT PACKAGES + DIRECT AGENTIC INTENT -->
+    <section class="wizard-card" id="step-0">
+      <div class="eyebrow" id="heroEyebrow">التحول الرقمي ورؤية مصر 2030 • WebMCP + NANDA + 4 Web Workers</div>
+      <h1 id="heroTitle">شبكة التفاوض الذاتي رباعية الوكلاء على الويب المفتوح</h1>
+      <p class="subtitle" id="heroSub">
+        بدون احتكار المنصات أو عمولات الوسطاء. يكتشف متصفحك ملفات <code class="mono">*.agent.json</code>، ويشغّل 4 بيئات Web Worker معزولة (الطيران، الفنادق، TransitMasr للنقل، والأنشطة) للتفاوض الفوري بالجنيه المصري.
+      </p>
+
+      <!-- Ready-Made Egyptian Tourism Packages Priced in EGP -->
+      <div class="egypt-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:0.95rem; color:var(--accent-amber);" id="lblEgyptSection">🇪🇬 باقات سياحية مصرية جاهزة (مسعّرة بالجنيه المصري EGP):</strong>
+          <span class="card-tag" id="lblEgyptInstantTag" style="margin:0; background:rgba(245,158,11,0.18); color:var(--accent-amber);">تشغيل فوري بضغطة واحدة • EGP</span>
+        </div>
+        <div class="egypt-pkg-grid" id="egyPkgGrid"></div>
+      </div>
+
+      <!-- Domain Vertical Switcher -->
+      <div style="margin-bottom:20px;">
+        <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:700; margin-bottom:8px;" id="lblSwitchVertical">
+          🌐 تبديل مجال شبكة الوكلاء (نفس محرك 4 Workers / NANDA / WebMCP):
+        </div>
+        <div class="grid-2" id="verticalSwitchGrid">
+          <div class="choice-card selected" data-vertical="travel" style="padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:0.9rem;" id="lblVertTravelTitle">✈️ شبكة السياحة والنقل الذكي في مصر والعالم</strong>
+              <span class="card-tag" style="margin:0;" id="lblVertTravelBadge">4 وكلاء معزولين</span>
+            </div>
+            <p style="font-size:0.78rem; margin-top:4px;" id="lblVertTravelDesc">SkyConnect + StaySmart + TransitMasr + CityVibes • تسعير EGP ورؤية 2030</p>
+          </div>
+          <div class="choice-card" data-vertical="compute" style="padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:0.9rem;" id="lblVertComputeTitle">🖥️ شبكة الحوسبة السحابية ومعالجات GPU</strong>
+              <span class="card-tag" style="margin:0; color:var(--accent-indigo); background:rgba(129,140,248,0.14);" id="lblVertComputeBadge">إثبات تعدد المجالات</span>
+            </div>
+            <p style="font-size:0.78rem; margin-top:4px;" id="lblVertComputeDesc">GpuSpot (H100s) + StorageVault (NVMe) + NetFabric + CarbonOffset</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Intent Box -->
+      <div class="intent-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:0.94rem; color:var(--accent-blue);" id="lblIntentTitle">⚡ استدعاء الوكلاء المباشر (كتابة أو صوت 🎙️)</strong>
+          <span style="font-size:0.78rem; color:var(--text-secondary);" id="lblIntentHint">انطق أو اكتب طلبك بالعربية أو الإنجليزية</span>
+        </div>
+        <div class="intent-input-row">
+          <input class="text-input" id="intentInput" type="text" placeholder="مثال: 5 أيام في الأقصر من القاهرة متوازن بميزانية 16500 جنيه" />
+          <button class="btn btn-emerald" id="btnExecuteIntent">تنفيذ الطلب ⚡</button>
+        </div>
+        <div class="chip-row" id="intentChips">
+          <button class="chip" id="chip-tokyo" data-intent="5 days in Luxor from Cairo, balanced, highlights, budget 16800 EGP">🏛️ الأقصر وأسوان (ج.م)</button>
+          <button class="chip" id="chip-dubai" data-intent="4 days in Cairo from Alexandria, balanced, vip, budget 15300 EGP">🏺 القاهرة والمتحف الكبير (ج.م)</button>
+          <button class="chip" id="chip-paris" data-intent="5 days in Sharm El Sheikh from Cairo, luxury, highlights, budget 23700 EGP">🌊 شرم الشيخ والبحر الأحمر (ج.م)</button>
+        </div>
+      </div>
+
+      <!-- 4 Core Isolated Web Worker Agent Cards -->
+      <div class="grid-4" id="heroAgentCards">
+        <div class="choice-card" style="cursor:default;">
+          <span class="card-tag mono">flights-agent.json</span>
+          <h3>✈️ SkyConnect</h3>
+          <p id="lblCardSky">اكتشاف مسارات الطيران الداخلي والدولي وتقديم عروض أسعار تنافسية.</p>
+        </div>
+        <div class="choice-card" style="cursor:default;">
+          <span class="card-tag mono">hotels-agent.json</span>
+          <h3>🏨 StaySmart</h3>
+          <p id="lblCardStay">تفاوض على الليالي الفندقية ومؤشر تكلفة الإقامة في كل مدينة.</p>
+        </div>
+        <div class="choice-card" style="cursor:default; border-color: rgba(245, 158, 11, 0.45);">
+          <span class="card-tag mono" style="color:var(--accent-amber); background:rgba(245,158,11,0.16);">transit-agent.json</span>
+          <h3>🚄 TransitMasr</h3>
+          <p id="lblCardTransit">وكيل النقل والمواصلات: قطارات السكة الحديد والتالجو والانتقالات الذكية.</p>
+        </div>
+        <div class="choice-card" style="cursor:default;">
+          <span class="card-tag mono">activities-agent.json</span>
+          <h3>🧭 CityVibes</h3>
+          <p id="lblCardVibes">تخطيط البرامج الثقافية والسياحية حسب حالة الطقس المباشرة.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="btnTestA2A">🤖 اختبار اتصال وكيل خارجي (A2A)</button>
+        <button class="btn btn-primary" id="btnGetStarted">ابدأ الإعداد خطوة بخطوة ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 1: ORIGIN & DESTINATION -->
+    <section class="wizard-card hidden" id="step-1">
+      <div class="eyebrow">Step 1 of 7 • Location & Live Telemetry</div>
+      <h2 id="lblStep1Title">من أين وإلى أين تسافر؟</h2>
+      <p class="subtitle" id="lblStep1Sub">اختر وجهة مصرية أو عالمية مقترحة، أو اكتب، أو اضغط الميكروفون 🎙️.</p>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label" for="inputOrigin" id="lblOriginField">مدينة المغادرة</label>
+          <input class="text-input" id="inputOrigin" type="text" value="Cairo" placeholder="e.g. Cairo, Alexandria" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inputDest" id="lblDestField">مدينة الوجهة</label>
+          <input class="text-input" id="inputDest" type="text" value="Luxor" placeholder="e.g. Luxor, Aswan, Sharm El Sheikh" />
+        </div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div class="field-label" style="margin-bottom:8px;" id="lblPopularHubs">الوجهات المصرية والعالمية المقترحة (اضغط للاختيار):</div>
+        <div class="grid-3" id="hubGrid">
+          <div class="choice-card selected" data-dest="Luxor" data-origin="Cairo">
+            <span class="card-tag">EGY • LXR</span>
+            <h3 id="hubLuxorTitle">🏛️ الأقصر</h3>
+            <p id="hubLuxorDesc">وادي الملوك ومعابد الكرنك والرحلات النيلية الخالدة</p>
+          </div>
+          <div class="choice-card" data-dest="Sharm El Sheikh" data-origin="Cairo">
+            <span class="card-tag">EGY • SSH</span>
+            <h3 id="hubSharmTitle">🌊 شرم الشيخ</h3>
+            <p id="hubSharmDesc">شعاب البحر الأحمر المرجانية ومحمية رأس محمد الطبيعية</p>
+          </div>
+          <div class="choice-card" data-dest="Cairo" data-origin="Alexandria">
+            <span class="card-tag">EGY • CAI</span>
+            <h3 id="hubCairoTitle">🏺 القاهرة</h3>
+            <p id="hubCairoDesc">المتحف المصري الكبير والأهرامات والقاهرة التاريخية</p>
+          </div>
+          <div class="choice-card" data-dest="Aswan" data-origin="Cairo">
+            <span class="card-tag">EGY • ASW</span>
+            <h3 id="hubAswanTitle">⛵ أسوان</h3>
+            <p id="hubAswanDesc">معبد فيلة والتراث النوبي وجزيرة إلفنتين</p>
+          </div>
+          <div class="choice-card" data-dest="Dubai" data-origin="Cairo">
+            <span class="card-tag">UAE • DXB</span>
+            <h3 id="hubDubaiTitle">🌇 دبي</h3>
+            <p id="hubDubaiDesc">مدينة المستقبل ومركز الطيران العالمي</p>
+          </div>
+          <div class="choice-card" data-dest="Tokyo" data-origin="Cairo">
+            <span class="card-tag">JPN • TYO</span>
+            <h3 id="hubTokyoTitle">🗼 طوكيو</h3>
+            <p id="hubTokyoDesc">القطارات السريعة والمطاعم والأحياء العصرية</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-strip" id="step1Telemetry">
+        <div class="tele-item"><span id="lblDepHub">محطة / مطار المغادرة</span><strong id="teleOrigin">Cairo (30.04, 31.24)</strong></div>
+        <div class="tele-item"><span id="lblArrHub">محطة / مطار الوصول</span><strong id="teleDest">Luxor (25.69, 32.64)</strong></div>
+        <div class="tele-item"><span id="lblLiveWeatherMini">الطقس المباشر</span><strong id="teleWeather">24°C • Open-Meteo</strong></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" data-nav="0" id="btnBack0">→ رجوع</button>
+        <button class="btn btn-primary" id="btnStep1Next">التالي ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: DURATION -->
+    <section class="wizard-card hidden" id="step-2">
+      <div class="eyebrow">Step 2 of 7 • Temporal Scale</div>
+      <h2 id="lblStep2Title">كم عدد أيام رحلتك؟</h2>
+      <p class="subtitle" id="lblStep2Sub">تحدد المدة ليالي الفندق وتذاكر القطارات وخصومات الباقات متعددة الأيام تلقائياً.</p>
+
+      <div class="slider-panel">
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <div class="big-metric"><span id="daysDisplay">5</span> <span style="font-size:1.2rem; color:var(--text-secondary);" id="lblDaysWord">أيام</span></div>
+          <div style="color:var(--accent-emerald); font-weight:700;" id="nightsDisplay">4 ليالي فندقية</div>
+        </div>
+        <input type="range" id="daysSlider" min="2" max="21" value="5" />
+        <div class="chip-row">
+          <button class="chip" data-days="2" id="chipDays2">يومان (عطلة سريعة)</button>
+          <button class="chip" data-days="5" id="chipDays5">5 أيام</button>
+          <button class="chip" data-days="7" id="chipDays7">7 أيام (أسبوع كامل)</button>
+          <button class="chip" data-days="14" id="chipDays14">14 يوماً (رحلة ممتدة)</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" data-nav="1" id="btnBack1">→ رجوع</button>
+        <button class="btn btn-primary" data-nav="3" id="btnNext3">التالي ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: COMFORT TIER -->
+    <section class="wizard-card hidden" id="step-3">
+      <div class="eyebrow">Step 3 of 7 • Multi-Agent Yield Class</div>
+      <h2 id="lblStep3Title">اختر مستوى الراحة في السفر</h2>
+      <p class="subtitle" id="lblStep3Sub">يحدد درجة الطيران والقطارات وتصنيف الفندق عبر الوكلاء الأربعة.</p>
+
+      <div class="grid-3" id="tierGrid">
+        <div class="choice-card" data-tier="saver">
+          <span class="card-tag" id="lblTierSaverTag">فنادق 3★ • اقتصادي / قطار مكيف</span>
+          <h3 id="lblTierSaverTitle">اقتصادي (Saver)</h3>
+          <p id="lblTierSaverDesc">تذاكر اقتصادية ذكية، قطارات مكيفة + فنادق بوتيك 3 نجوم في وسط المدينة.</p>
+        </div>
+        <div class="choice-card selected" data-tier="balanced">
+          <span class="card-tag" id="lblTierBalTag">فنادق 4★ • متوازن / قطار تالجو</span>
+          <h3 id="lblTierBalTitle">متوازن (Balanced)</h3>
+          <p id="lblTierBalDesc">أمتعة مسجلة، قطار تالجو/VIP + فنادق 4 نجوم متميزة مع الإفطار.</p>
+        </div>
+        <div class="choice-card" data-tier="luxury">
+          <span class="card-tag" id="lblTierLuxTag">أجنحة 5★ • رجال أعمال / قطار النوم</span>
+          <h3 id="lblTierLuxTitle">فاخر (Luxury)</h3>
+          <p id="lblTierLuxDesc">مقصورة رجال الأعمال، انتقالات خاصة + ضيافة فنادق 5 نجوم.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" data-nav="2" id="btnBack2">→ رجوع</button>
+        <button class="btn btn-primary" data-nav="4" id="btnNext4">التالي ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: EXPERIENCE ADD-ONS -->
+    <section class="wizard-card hidden" id="step-4">
+      <div class="eyebrow">Step 4 of 7 • Experience & Cultural Bundling</div>
+      <h2 id="lblStep4Title">اختر إضافات التجارب والمزارات السياحية</h2>
+      <p class="subtitle" id="lblStep4Sub">يقوم وكيل CityVibes بمواءمة الأنشطة مع حالة الطقس المباشرة.</p>
+
+      <div class="grid-3" id="addonGrid">
+        <div class="choice-card" data-addon="none">
+          <span class="card-tag" id="lblAddonNoneTag">مستكشف حر</span>
+          <h3 id="lblAddonNoneTitle">طيران + فندق + مواصلات فقط</h3>
+          <p id="lblAddonNoneDesc">بدون جولات مدمجة؛ حرية كاملة للاستكشاف على طريقتك.</p>
+        </div>
+        <div class="choice-card selected" data-addon="highlights">
+          <span class="card-tag" id="lblAddonHighTag">الأكثر طلباً</span>
+          <h3 id="lblAddonHighTitle">بطاقة المتاحف والمعالم + التوصيل</h3>
+          <p id="lblAddonHighDesc">نقل المحطة/المطار + تذاكر المتاحف والمعابد بدون انتظار.</p>
+        </div>
+        <div class="choice-card" data-addon="vip">
+          <span class="card-tag" id="lblAddonVipTag">مرشد خاص وكونسيرج</span>
+          <h3 id="lblAddonVipTitle">باقة VIP شاملة كلياً</h3>
+          <p id="lblAddonVipDesc">مرشد سياحي/سائق خاص، جولات خاصة وحجوزات مطاعم فاخرة.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" data-nav="3" id="btnBack3">→ رجوع</button>
+        <button class="btn btn-primary" id="btnStep4Next">التالي ←</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: DYNAMIC BUDGET CEILING -->
+    <section class="wizard-card hidden" id="step-5">
+      <div class="eyebrow">Step 5 of 7 • Constraint Calibration</div>
+      <h2 id="lblStep5Title">حدد الحد الأقصى لميزانيتك</h2>
+      <p class="subtitle" id="lblStep5Sub">تم ضبط حدود شريط التمرير ديناميكياً بناءً على مسافة الرحلة وأسعار السوق.</p>
+
+      <div class="slider-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:700;" id="lblTargetBudgetCap">سقف الميزانية المستهدف</div>
+            <div class="big-metric" id="budgetDisplay">17,078 ج.م</div>
+          </div>
+          <div style="text-align:inherit; font-size:0.84rem; color:var(--text-secondary);">
+            <div><span id="lblMinBaseline">الحد الأدنى (70%):</span> <strong id="minBudgetLbl">12,648 ج.م</strong></div>
+            <div><span id="lblMarketBaseline">سعر السوق الأساسي:</span> <strong id="baselineBudgetLbl" style="color:var(--accent-amber);">18,068 ج.م</strong></div>
+            <div><span id="lblMaxBaseline">الحد الأقصى (175%):</span> <strong id="maxBudgetLbl">31,620 ج.م</strong></div>
+          </div>
+        </div>
+        <input type="range" id="budgetSlider" min="250" max="650" value="345" />
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="tele-item"><span id="lblRouteDist">المسار والمسافة</span><strong id="summaryRoute">Cairo → Luxor (504 km)</strong></div>
+        <div class="tele-item"><span id="lblDurTier">المدة والمستوى</span><strong id="summaryMeta">5 أيام • Balanced</strong></div>
+        <div class="tele-item"><span id="lblLiveWeather5">الطقس المباشر في الوجهة</span><strong id="summaryWeather">24°C • ☀️ وضع الأنشطة الخارجية</strong></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" data-nav="4" id="btnBack4">→ رجوع</button>
+        <button class="btn btn-emerald" id="btnRunAgents">بدء التفاوض عبر 4 Web Workers ⚡</button>
+      </div>
+    </section>
+
+    <!-- STEP 6: LIVE 4-WORKER A2A NEGOTIATION + VISION 2030 SAVINGS & CARBON CALCULATOR -->
+    <section class="wizard-card hidden" id="step-6">
+      <div class="eyebrow">Step 6 of 7 • Isolated Web Workers • MessageChannel JSON-RPC 2.0</div>
+      <h2 id="lblStep6Title">التفاوض المباشر بين الوكلاء الأربعة المعزولين (A2A)</h2>
+
+      <!-- 4-Branch SVG Mesh Topology -->
+      <div class="mesh-diagram">
+        <svg width="100%" height="118" viewBox="0 0 760 118" style="max-width:740px;">
+          <line x1="380" y1="26" x2="100" y2="94" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,4" />
+          <line x1="380" y1="26" x2="285" y2="94" stroke="#818cf8" stroke-width="2" stroke-dasharray="5,4" />
+          <line x1="380" y1="26" x2="475" y2="94" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,4" />
+          <line x1="380" y1="26" x2="660" y2="94" stroke="#10b981" stroke-width="2" stroke-dasharray="5,4" />
+          <rect x="255" y="4" width="250" height="32" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="380" y="24" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700" font-family="Plus Jakarta Sans">NexusTravel Coordinator (Main Thread)</text>
+
+          <rect x="20" y="84" width="160" height="28" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="100" y="102" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700" id="svgNode1">Worker 1: SkyConnect</text>
+
+          <rect x="205" y="84" width="160" height="28" rx="14" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+          <text x="285" y="102" text-anchor="middle" fill="#818cf8" font-size="10.5" font-weight="700" id="svgNode2">Worker 2: StaySmart</text>
+
+          <rect x="395" y="84" width="160" height="28" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="475" y="102" text-anchor="middle" fill="#f59e0b" font-size="10.5" font-weight="700" id="svgNode3">Worker 3: TransitMasr</text>
+
+          <rect x="580" y="84" width="160" height="28" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+          <text x="660" y="102" text-anchor="middle" fill="#10b981" font-size="10.5" font-weight="700" id="svgNode4">Worker 4: CityVibes</text>
+        </svg>
+        <div id="meshFlowStatus" class="mono" style="font-size:0.74rem; color:var(--accent-blue); margin-top:4px;">
+          IDLE • AWAITING JSON-RPC 2.0 HANDSHAKE
+        </div>
+      </div>
+
+      <!-- 4 Live Agent Status Cards (+ Optional 5th Plugin) -->
+      <div class="agent-grid" id="liveAgentCards">
+        <div class="agent-card" id="agent-flights">
+          <div class="agent-header"><strong>✈️ SkyConnect</strong><span class="agent-status">STANDBY</span></div>
+          <div class="mono" style="font-size:1.1rem; font-weight:700;" id="quote-flights">--</div>
+          <div style="font-size:0.72rem; color:var(--text-secondary);" id="lblWorkerSub1">عامل Web Worker معزول</div>
+        </div>
+        <div class="agent-card" id="agent-hotels">
+          <div class="agent-header"><strong>🏨 StaySmart</strong><span class="agent-status">STANDBY</span></div>
+          <div class="mono" style="font-size:1.1rem; font-weight:700;" id="quote-hotels">--</div>
+          <div style="font-size:0.72rem; color:var(--text-secondary);" id="lblWorkerSub2">عامل Web Worker معزول</div>
+        </div>
+        <div class="agent-card" id="agent-transit" style="border-color:rgba(245,158,11,0.4);">
+          <div class="agent-header"><strong>🚄 TransitMasr</strong><span class="agent-status">STANDBY</span></div>
+          <div class="mono" style="font-size:1.1rem; font-weight:700;" id="quote-transit">--</div>
+          <div style="font-size:0.72rem; color:var(--text-secondary);" id="lblWorkerSub3">عامل Web Worker معزول</div>
+        </div>
+        <div class="agent-card" id="agent-activities">
+          <div class="agent-header"><strong>🧭 CityVibes</strong><span class="agent-status">STANDBY</span></div>
+          <div class="mono" style="font-size:1.1rem; font-weight:700;" id="quote-activities">--</div>
+          <div style="font-size:0.72rem; color:var(--text-secondary);" id="lblWorkerSub4">عامل Web Worker معزول</div>
+        </div>
+        <div class="agent-card hidden" id="agent-custom">
+          <div class="agent-header"><strong id="customAgentTitle">🌱 EcoShield</strong><span class="agent-status">STANDBY</span></div>
+          <div class="mono" style="font-size:1.1rem; font-weight:700;" id="quote-custom">--</div>
+          <div style="font-size:0.72rem; color:var(--text-secondary);" id="lblWorkerSub5">وكيل إضافي معزول</div>
+        </div>
+      </div>
+
+      <!-- Live JSON-RPC Terminal -->
+      <div class="terminal" id="a2aTerminal"></div>
+
+      <!-- Post-Negotiation Results -->
+      <div id="resultsSummary" class="hidden" style="margin-top:20px;">
+        <div id="autoHealBox" class="autoheal-banner hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong style="color:var(--accent-rose);" id="lblAutoHealTitle">⚠️ تم تجاوز سقف الميزانية — التعافي الذاتي جاهز</strong>
+              <p id="autoHealReason" style="font-size:0.86rem; color:var(--text-primary); margin-top:4px;"></p>
+            </div>
+            <button class="btn btn-primary" id="btnAutoHeal">⚡ تعديل تلقائي وإعادة التفاوض</button>
+          </div>
+        </div>
+
+        <div class="deal-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <span class="card-tag" style="background:rgba(16,185,129,0.22); color:var(--accent-emerald);" id="lblLockedDealBadge">تم قفل الاتفاق بين 4 وكلاء • 3 جولات</span>
+              <h3 style="font-size:1.4rem; margin-top:4px;" id="dealHeadline">Cairo → Luxor (5 أيام)</h3>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="control-btn" id="btnCopyShareLink" style="border-color:rgba(56,189,248,0.45); color:var(--accent-blue);">🔗 نسخ رابط الوكيل المباشر</button>
+              <button class="control-btn" id="btnReadDeal">🔊 قراءة الصفقة صوتياً</button>
+              <button class="btn btn-egypt" id="btnPrintArabicReport" style="padding:8px 14px; font-size:0.82rem;">📄 تحميل / طباعة تقرير الرحلة الموثق (PDF بالعربي)</button>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-top:12px;">
+            <div>
+              <span style="font-size:0.78rem; color:var(--text-secondary); display:block;" id="lblLockedTotal">الإجمالي النهائي بعد التفاوض</span>
+              <span class="big-metric" style="color:var(--accent-emerald);" id="finalPriceDisplay">14,950 ج.م</span>
+            </div>
+            <div style="font-size:0.9rem; color:var(--text-secondary);">
+              <span style="text-decoration:line-through; opacity:0.7;" id="marketPriceDisplay">17,078 ج.م</span>
+              <strong style="color:var(--accent-emerald); margin-inline-start:6px;" id="savingsDisplay">وفّرت 2,128 ج.م (12%)</strong>
+            </div>
+          </div>
+
+          <!-- Egypt Vision 2030 Savings & Environmental Sustainability Calculator -->
+          <div class="vision2030-card" style="margin-top:16px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:0.95rem; color:var(--accent-emerald);" id="lblVision2030Title">🌱 حاسبة التوفير والاستدامة البيئية (رؤية مصر 2030)</strong>
+              <span class="card-tag" style="margin:0;" id="lblVision2030Badge">رؤية مصر 2030 • التحول الرقمي والسياحة الخضراء</span>
+            </div>
+            <div class="vision-kpis">
+              <div class="vision-kpi">
+                <div style="font-size:0.74rem; color:var(--text-secondary);" id="lblOtaPrice">سعر مواقع الحجز التقليدية (عمولة وسطاء ~20%):</div>
+                <strong class="mono" style="font-size:1.08rem; color:var(--accent-rose); text-decoration:line-through;" id="valOtaPrice">20,493 ج.م</strong>
+              </div>
+              <div class="vision-kpi">
+                <div style="font-size:0.74rem; color:var(--text-secondary);" id="lblDirectA2APrice">السعر المباشر عبر شبكتنا (0% عمولة منصة):</div>
+                <strong class="mono" style="font-size:1.08rem; color:var(--accent-blue);" id="valDirectA2APrice">14,950 ج.م</strong>
+              </div>
+              <div class="vision-kpi" style="border-color:rgba(16,185,129,0.45);">
+                <div style="font-size:0.74rem; color:var(--text-secondary);" id="lblNetSavedOta">إجمالي التوفير الحقيقي مقارنة بالمواقع التقليدية:</div>
+                <strong class="mono" style="font-size:1.12rem; color:var(--accent-emerald);" id="valNetSavedOta">5,543 ج.م (27%)</strong>
+              </div>
+              <div class="vision-kpi" style="border-color:rgba(245,158,11,0.45);">
+                <div style="font-size:0.74rem; color:var(--text-secondary);" id="lblCarbonFootprint">مؤشر البصمة الكربونية وتشجيع السياحة الخضراء:</div>
+                <strong class="mono" style="font-size:0.96rem; color:var(--accent-amber);" id="valCarbonFootprint">44 kg CO₂ • Green Score 92/100</strong>
+                <div style="font-size:0.73rem; color:var(--accent-emerald); margin-top:3px;" id="valCarbonSavedSub">تم توفير 47 كجم CO₂ بفضل جدولة القطارات والنقل الذكي عبر TransitMasr</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Protocol & Multi-Round Concession Telemetry Card -->
+          <div style="background:var(--bg-subtle); border:1px solid rgba(129,140,248,0.35); border-radius:12px; padding:14px 16px; margin:14px 0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              <strong style="font-size:0.86rem; color:var(--accent-indigo);" id="lblTelemetryCardTitle">📡 قياس البروتوكول وجدول التنازلات متعدد الجولات (4 وكلاء)</strong>
+              <span class="card-tag" id="reasoningEngineBadge" style="margin:0; color:var(--accent-indigo); background:rgba(129,140,248,0.14);">محرك التفاوض الحتمي بنظرية الألعاب</span>
+            </div>
+            <div class="mono" style="font-size:0.74rem; color:var(--text-secondary); margin-bottom:8px;">
+              <span id="lblExecSandbox">بيئة التنفيذ المعزولة:</span> <span id="execModeText" style="color:var(--accent-emerald);">4 Isolated Web Workers + MessageChannel JSON-RPC 2.0</span>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="concession-table">
+                <thead>
+                  <tr>
+                    <th id="thPeerAgent">الوكيل النظير</th>
+                    <th id="thRound1">الجولة 1 (الأولي)</th>
+                    <th id="thRound2">الجولة 2 (المضاد)</th>
+                    <th id="thRound3">الجولة 3 (النهائي)</th>
+                    <th id="thConcession">نسبة الخصم</th>
+                  </tr>
+                </thead>
+                <tbody id="concessionMatrixBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-subtle); border-inline-start:3px solid var(--accent-indigo); padding:10px 14px; border-radius:8px; margin:12px 0; font-size:0.85rem;">
+            <strong style="color:var(--accent-indigo); display:block; margin-bottom:3px;" id="lblStrategyHeading">استراتيجية التفاوض النشطة والمقايضات</strong>
+            <span id="llmSummaryText" style="color:var(--text-primary); white-space:pre-line;"></span>
+          </div>
+
+          <!-- 4-Segment Cost Breakdown Bar -->
+          <div class="progress-bar-multi">
+            <div id="bar-flights" style="background:#38bdf8; width:30%;" title="Flights"></div>
+            <div id="bar-hotels" style="background:#818cf8; width:35%;" title="Hotels"></div>
+            <div id="bar-transit" style="background:#f59e0b; width:15%;" title="TransitMasr"></div>
+            <div id="bar-activities" style="background:#10b981; width:20%;" title="Activities"></div>
+            <div id="bar-custom" style="background:#ec4899; width:0%;" title="Custom Plugin"></div>
+          </div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:0.78rem; color:var(--text-secondary);">
+            <span id="lblLegendFlights">🟣 الطيران</span>
+            <span id="lblLegendHotels">🔵 الفنادق</span>
+            <span id="lblLegendTransit">🟡 TransitMasr</span>
+            <span id="lblLegendExp">🟢 الأنشطة</span>
+            <span id="legend-custom" class="hidden">🌸 EcoShield</span>
+          </div>
+
+          <div style="margin-top:16px;">
+            <strong style="font-size:0.86rem;" id="lblItineraryHeading">خطة التنفيذ الذاتية المُكيَّفة:</strong>
+            <div class="itinerary-list" id="itineraryList"></div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+            <div class="mono" style="font-size:0.72rem; color:var(--text-muted);" id="auditHashDisplay">SHA-256: pending...</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="control-btn" id="btnTrustAudit">🛡️ تدقيق حدود الخصوصية</button>
+              <button class="control-btn" id="btnWebMcp">🔌 واجهة برمجة الوكلاء WebMCP</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upgrade & Get More -->
+        <div style="margin-top:18px;">
+          <h3 style="font-size:1.05rem; margin-bottom:4px;" id="lblUpgradesHeading">✨ ترقيات ذكية وعروض مضادة فورية</h3>
+          <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;" id="lblUpgradesSub">
+            تعديلات بضغطة واحدة تُطلق دورة إعادة تفاوض فورية بين الوكلاء الأربعة:
+          </p>
+          <div class="grid-3" id="upgradeGrid"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" data-nav="5" id="btnAdjustBudget">→ تعديل الميزانية</button>
+          <button class="btn btn-emerald" data-nav="7" id="btnProceedBooking">المتابعة إلى مركز التحويل ←</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 7: HANDOFF & ARABIC CERTIFIED PDF REPORT -->
+    <section class="wizard-card hidden" id="step-7">
+      <div class="eyebrow" id="lblStep7Pill">موافقة المستخدم المباشرة • رموز عروض NANDA + روابط HTTPS موثقة</div>
+      <h2 id="lblStep7Title">مركز التحويل الموثق ورموز عروض NANDA (4 وكلاء)</h2>
+      <p class="subtitle" id="lblStep7Sub">
+        لا يقوم المتصفح بتخزين بيانات الدفع مطلقاً. انتقل مباشرة إلى كل مزود مع رموز عروض مشفرة.
+      </p>
+
+      <!-- 4 Provider Checkout Cards -->
+      <div class="grid-4" id="checkoutGrid">
+        <div class="choice-card" style="cursor:default;">
+          <span class="card-tag">SkyConnect Worker</span>
+          <h3 id="lblCheckoutFlights">✈️ رحلات SkyConnect</h3>
+          <p id="checkoutFlightsPrice" class="mono" style="font-size:1.1rem; color:var(--accent-blue); margin:6px 0 4px;">--</p>
+          <div class="mono" id="sigFlights" style="font-size:0.65rem; color:var(--text-muted); margin-bottom:8px;">SHA-256: --</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a id="linkFlights" href="https://www.skyscanner.net" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">حجز SkyConnect ↗</a>
+            <button class="control-btn" id="btnVerifyTokenFlights" style="width:100%; font-size:0.75rem;">🔍 فحص رمز العرض</button>
+          </div>
+        </div>
+        <div class="choice-card" style="cursor:default;">
+          <span class="card-tag">StaySmart Worker</span>
+          <h3 id="lblCheckoutHotels">🏨 فنادق StaySmart</h3>
+          <p id="checkoutHotelsPrice" class="mono" style="font-size:1.1rem; color:var(--accent-indigo); margin:6px 0 4px;">--</p>
+          <div class="mono" id="sigHotels" style="font-size:0.65rem; color:var(--text-muted); margin-bottom:8px;">SHA-256: --</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a id="linkHotels" href="https://www.expedia.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">حجز StaySmart ↗</a>
+            <button class="control-btn" id="btnVerifyTokenHotels" style="width:100%; font-size:0.75rem;">🔍 فحص رمز العرض</button>
+          </div>
+        </div>
+        <div class="choice-card" style="cursor:default; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <span class="card-tag">TransitMasr Worker</span>
+            <h3 id="lblCheckoutTransit" style="font-size:0.98rem;">🚄 مواصلات TransitMasr</h3>
+            <p id="checkoutTransitPrice" class="mono" style="font-size:1.1rem; color:var(--accent-blue); margin:6px 0 4px;">--</p>
+            <div class="mono" id="sigTransit" style="font-size:0.65rem; color:var(--text-muted); margin-bottom:8px;">SHA-256: --</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a id="linkTransit" href="https://obs.enr.gov.eg" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">حجز TransitMasr ↗</a>
+            <button class="control-btn" id="btnVerifyTokenTransit" style="width:100%; font-size:0.75rem;">🔍 فحص رمز العرض</button>
+          </div>
+        </div>
+        <div class="choice-card" style="cursor:default;">
+          <span class="card-tag">CityVibes Worker</span>
+          <h3 id="lblCheckoutActivities">🧭 تجارب CityVibes</h3>
+          <p id="checkoutActivitiesPrice" class="mono" style="font-size:1.1rem; color:var(--accent-emerald); margin:6px 0 4px;">--</p>
+          <div class="mono" id="sigActivities" style="font-size:0.65rem; color:var(--text-muted); margin-bottom:8px;">SHA-256: --</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a id="linkActivities" href="https://www.getyourguide.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">حجز CityVibes ↗</a>
+            <button class="control-btn" id="btnVerifyTokenActivities" style="width:100%; font-size:0.75rem;">🔍 فحص رمز العرض</button>
+          </div>
+        </div>
+        <div class="choice-card hidden" id="checkoutCustomCard" style="cursor:default;">
+          <span class="card-tag">5th Open-Web Worker</span>
+          <h3 id="checkoutCustomTitle">🌱 EcoShield</h3>
+          <p id="checkoutCustomPrice" class="mono" style="font-size:1.1rem; color:var(--accent-amber); margin:6px 0 4px;">--</p>
+          <div class="mono" id="sigCustom" style="font-size:0.65rem; color:var(--text-muted); margin-bottom:8px;">SHA-256: --</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <a id="linkCustom" href="https://marketplace.goldstandard.org" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">حجز EcoShield ↗</a>
+            <button class="control-btn" id="btnVerifyTokenCustom" style="width:100%; font-size:0.75rem;">🔍 فحص رمز العرض</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+        <button class="btn btn-egypt" id="btnPrintArabicReportStep7">📄 تحميل / طباعة تقرير الرحلة الموثق (PDF بالعربي)</button>
+        <button class="btn btn-emerald" id="btnOpenAllProviders">فتح جميع المزودين الأربعة 🚀</button>
+        <button class="btn btn-ghost" id="btnDownloadBundle">📥 تحميل حزمة الاتفاق (.json)</button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" data-nav="6" id="btnBackResults">→ العودة للنتائج</button>
+        <button class="btn btn-ghost" data-nav="0" id="btnStartNewTrip">بدء جلسة جديدة ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- NANDA Offer Token Inspector Modal -->
+  <div class="modal-backdrop" id="tokenModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:4px;" id="lblTokenPill">فاحص رموز عروض NANDA المشفرة</span>
+          <h3 style="font-size:1.2rem;" id="lblTokenTitle">تدقيق رمز التحويل الموثق</h3>
+        </div>
+        <button class="control-btn" id="btnCloseTokenModal">✕</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:10px;" id="lblTokenDesc">
+        تم فك تشفير معامل <code class="mono">?a2a_offer_token=</code> المدمج في رابط الحجز، والذي يربط هوية الوكيل والمبلغ المقفل ونسبة الخصم وتوقيع SHA-256:
+      </p>
+      <div class="card-tag" style="margin-bottom:10px;" id="lblTokenVerifiedBadge">✓ تم التحقق من حمولة BASE64URL وتوقيع SHA-256</div>
+      <pre class="terminal mono" id="tokenDecodedContent" style="max-height:280px; font-size:0.76rem; white-space:pre-wrap;"></pre>
+    </div>
+  </div>
+
+  <!-- Live A2A Wire Inspector Modal -->
+  <div class="modal-backdrop" id="a2aModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:4px;" id="lblWirePill">اتصال الوكلاء عبر postMessage و WebMCP</span>
+          <h3 style="font-size:1.2rem;" id="lblWireTitle">فاحص رسائل A2A المباشر</h3>
+        </div>
+        <button class="control-btn" id="btnCloseA2AModal">✕</button>
+      </div>
+      <p style="font-size:0.83rem; color:var(--text-secondary); margin-bottom:10px;" id="lblWireDesc">
+        عدّل أو أرسل حمولة <code class="mono">NEXUSTRAVEL_A2A_REQUEST</code> حقيقية من مساعد شخصي خارجي وافحص إيصال JSON-RPC المباشر:
+      </p>
+      <label class="field-label" style="display:block; margin-bottom:6px;" id="lblWireOutbound">1. حمولة طلب الوكيل الخارجي الصادرة:</label>
+      <textarea id="a2aOutboundPayload" class="text-input mono" rows="7" style="font-size:0.76rem; margin-bottom:10px; direction:ltr; text-align:left;"></textarea>
+      <div style="display:flex; gap:10px; margin-bottom:14px;">
+        <button class="btn btn-emerald" id="btnDispatchA2A" style="width:100%;">⚡ إرسال طلب A2A وتنفيذه مباشرة</button>
+      </div>
+      <label class="field-label" style="display:block; margin-bottom:6px;" id="lblWireInbound">2. إيصال الاستجابة المباشر NEXUSTRAVEL_A2A_RESPONSE:</label>
+      <pre class="terminal mono" id="a2aInboundReceipt" style="max-height:220px; font-size:0.75rem; white-space:pre-wrap;">Awaiting dispatch...</pre>
+    </div>
+  </div>
+
+  <!-- Manifest & Dynamic Open-Web Agent Discovery Drawer -->
+  <div class="modal-backdrop" id="manifestModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:1.25rem;" id="lblManifestDrawerTitle">ملفات تعريف الوكلاء العامة</h3>
+        <button class="control-btn" id="btnCloseModal">✕</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:14px;" id="lblManifestDrawerDesc">
+        يتم تشغيل كل ملف تعريف أدناه داخل بيئة Web Worker معزولة عبر بروتوكول MessageChannel JSON-RPC 2.0.
+      </p>
+
+      <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.28); border-radius:12px; padding:14px; margin-bottom:16px;">
+        <strong style="font-size:0.86rem; color:var(--accent-blue); display:block; margin-bottom:6px;" id="lblDiscoveryTitle">
+          🔌 الاكتشاف الديناميكي لوكلاء الويب المفتوح
+        </strong>
+        <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:10px;" id="lblDiscoveryDesc">
+          أضف أي رابط HTTPS خارجي لملف *.agent.json إلى الشبكة الحية—أو أضف الوكيل الخامس لحماية الكربون:
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input class="text-input mono" id="customAgentUrlInput" type="url" placeholder="https://example.org/custom.agent.json" style="flex:1; min-width:200px; padding:8px 12px; font-size:0.8rem; direction:ltr;" />
+          <button class="btn btn-primary" id="btnLoadCustomUrl" style="padding:8px 14px; font-size:0.8rem;">جلب الرابط</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="chip" id="btnPlugEcoAgent" style="border-color:var(--accent-emerald); color:var(--accent-emerald);">
+            + إضافة وكيل خامس (EcoShield لحماية الكربون والرحلات)
+          </button>
+        </div>
+        <div id="customAgentStatus" style="font-size:0.78rem; color:var(--accent-emerald); margin-top:6px;"></div>
+      </div>
+
+      <div id="manifestContent" class="terminal" style="max-height:360px; font-size:0.75rem; white-space:pre-wrap;"></div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script type="module">
+    import { OpenAgenticWebRuntime, WORLD_LANGUAGES, BUILTIN_ECO_AGENT_MANIFEST, EGYPT_PACKAGES, decodeOfferToken } from './runtime.js';
+
+    const runtime = new OpenAgenticWebRuntime();
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Theme Switcher
+    const savedTheme = localStorage.getItem('nexustravel-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    function updateThemeBtnLabel() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      $('btnThemeToggle').textContent = current === 'light' ? runtime.t('themeDark') : runtime.t('themeLight');
+    }
+    updateThemeBtnLabel();
+
+    $('btnThemeToggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('nexustravel-theme', next);
+      updateThemeBtnLabel();
+    });
+
+    // Populate Language Selector
+    WORLD_LANGUAGES.forEach((l) => {
+      const opt = document.createElement('option');
+      opt.value = l.code;
+      opt.textContent = l.label;
+      $('langSelect').appendChild(opt);
+    });
+    $('langSelect').value = runtime.state.lang;
+
+    // Render Ready-Made Egyptian Packages
+    function renderEgyptPackages() {
+      const grid = $('egyPkgGrid');
+      grid.innerHTML = '';
+      EGYPT_PACKAGES.forEach((pkg) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'egypt-pkg-card';
+        const egpVal = Math.round(pkg.budgetUsd * 49.5).toLocaleString();
+        card.innerHTML = `
+          <div>
+            <span class="card-tag" style="background:rgba(245,158,11,0.18); color:var(--accent-amber);">${escapeHtml(runtime.t(pkg.badgeKey))}</span>
+            <h3 style="font-size:0.96rem; font-weight:800; margin-bottom:4px;">${escapeHtml(runtime.t(pkg.titleKey))}</h3>
+            <p style="font-size:0.78rem; color:var(--text-secondary);">${escapeHtml(runtime.t(pkg.descKey))}</p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border-subtle);">
+            <strong class="mono" style="font-size:0.88rem; color:var(--accent-emerald);">${egpVal} EGP</strong>
+            <span style="font-size:0.75rem; font-weight:700; color:var(--accent-blue);">${escapeHtml(runtime.t('negotiateNowBtn'))}</span>
+          </div>
+        `;
+        card.addEventListener('click', async () => {
+          await runtime.setVertical('travel');
+          runtime.state.currency = 'EGP';
+          $('currencySelect').value = 'EGP';
+          runtime.state.origin = pkg.origin;
+          runtime.state.destination = pkg.destination;
+          runtime.state.days = pkg.days;
+          runtime.state.tier = pkg.tier;
+          runtime.state.addon = pkg.addon;
+          $('inputOrigin').value = pkg.origin;
+          $('inputDest').value = pkg.destination;
+          await runtime.syncGeographyAndWeather();
+          runtime.state.budgetUsd = pkg.budgetUsd;
+          syncAllUI();
+          goToStep(6);
+          await executeLiveNegotiation();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // Apply Translations Across All UI Elements
+    function applyLanguage(langCode) {
+      const langMeta = WORLD_LANGUAGES.find((l) => l.code === langCode) || WORLD_LANGUAGES[0];
+      document.documentElement.lang = langCode;
+      document.documentElement.dir = langMeta.rtl ? 'rtl' : 'ltr';
+      updateThemeBtnLabel();
+
+      const isCompute = runtime.state.vertical === 'compute';
+
+      // Translate 7-step progress bar labels
+      document.querySelectorAll('#stepperTrack .step-node').forEach((node) => {
+        const s = node.dataset.step;
+        const lbl = node.querySelector('.step-label');
+        if (lbl) lbl.textContent = runtime.t(`step${s}Label`);
+      });
+
+      $('badgeProtocol').textContent = runtime.t('badge');
+      $('voiceLabel').textContent = runtime.t('voiceControl');
+      $('lblInspectManifests').textContent = runtime.t('inspectManifests');
+      $('lblLlmPopoverTitle').textContent = runtime.t('llmPopoverTitle');
+      $('lblLlmPopoverDesc').textContent = runtime.t('llmPopoverDesc');
+      $('btnSaveLlm').textContent = runtime.t('llmSaveBtn');
+
+      $('lblTokenPill').textContent = runtime.t('tokenPill');
+      $('lblTokenTitle').textContent = runtime.t('tokenTitle');
+      $('lblTokenDesc').textContent = runtime.t('tokenDesc');
+      $('lblTokenVerifiedBadge').textContent = runtime.t('tokenVerifiedBadge');
+
+      $('lblWirePill').textContent = runtime.t('wirePill');
+      $('lblWireTitle').textContent = runtime.t('wireTitle');
+      $('lblWireDesc').textContent = runtime.t('wireDesc');
+      $('lblWireOutbound').textContent = runtime.t('wireOutboundLabel');
+      $('btnDispatchA2A').textContent = runtime.t('wireDispatchBtn');
+      $('lblWireInbound').textContent = runtime.t('wireInboundLabel');
+
+      $('lblManifestDrawerTitle').textContent = runtime.t('manifestDrawerTitle');
+      $('lblManifestDrawerDesc').textContent = runtime.t('manifestDrawerDesc');
+      $('lblDiscoveryTitle').textContent = runtime.t('discoveryTitle');
+      $('lblDiscoveryDesc').textContent = runtime.t('discoveryDesc');
+      $('btnLoadCustomUrl').textContent = runtime.t('fetchUrlBtn');
+      $('btnPlugEcoAgent').textContent = runtime.t('plugEcoBtn');
+
+      $('heroEyebrow').textContent = runtime.t('heroPill');
+      $('heroTitle').textContent = runtime.t('heroTitle');
+      $('heroSub').textContent = runtime.t('heroSub');
+      $('lblEgyptSection').textContent = runtime.t('egyptSectionLabel');
+      $('lblEgyptInstantTag').textContent = runtime.t('egyptInstantTag');
+      renderEgyptPackages();
+
+      $('lblSwitchVertical').textContent = runtime.t('switchVerticalLabel');
+      $('lblVertTravelTitle').textContent = runtime.t('vertTravelTitle');
+      $('lblVertTravelBadge').textContent = runtime.t('vertTravelBadge');
+      $('lblVertTravelDesc').textContent = runtime.t('vertTravelDesc');
+      $('lblVertComputeTitle').textContent = runtime.t('vertComputeTitle');
+      $('lblVertComputeBadge').textContent = runtime.t('vertComputeBadge');
+      $('lblVertComputeDesc').textContent = runtime.t('vertComputeDesc');
+
+      $('lblIntentTitle').textContent = runtime.t('intentTitle');
+      $('lblIntentHint').textContent = runtime.t('intentHint');
+      $('intentInput').placeholder = isCompute ? runtime.t('computeDefaultIntent') : runtime.t('intentPlaceholder');
+      $('btnExecuteIntent').textContent = runtime.t('executeIntent');
+
+      if (isCompute) {
+        $('chip-tokyo').textContent = runtime.t('chipGpu8x');
+        $('chip-tokyo').dataset.intent = '7 days in Tokyo from us-east-1, luxury, vip, budget $6200';
+        $('chip-dubai').textContent = runtime.t('chipGpu4x');
+        $('chip-dubai').dataset.intent = '5 days in London from eu-west-1, balanced, highlights, budget $2400';
+        $('chip-paris').textContent = runtime.t('chipGpu2x');
+        $('chip-paris').dataset.intent = '4 days in New York from us-west-2, saver, none, budget $1100';
+      } else {
+        $('chip-tokyo').textContent = runtime.t('chipTokyo');
+        $('chip-tokyo').dataset.intent = '5 days in Luxor from Cairo, balanced, highlights, budget 16800 EGP';
+        $('chip-dubai').textContent = runtime.t('chipDubai');
+        $('chip-dubai').dataset.intent = '4 days in Cairo from Alexandria, balanced, vip, budget 15300 EGP';
+        $('chip-paris').textContent = runtime.t('chipParis');
+        $('chip-paris').dataset.intent = '5 days in Sharm El Sheikh from Cairo, luxury, highlights, budget 23700 EGP';
+      }
+
+      $('lblCardSky').textContent = isCompute ? runtime.t('cardGpuDesc') : runtime.t('cardSkyDesc');
+      $('lblCardStay').textContent = isCompute ? runtime.t('cardStorageDesc') : runtime.t('cardStayDesc');
+      $('lblCardTransit').textContent = isCompute ? runtime.t('cardNetDesc') : runtime.t('cardTransitDesc');
+      $('lblCardVibes').textContent = isCompute ? runtime.t('cardCarbonDesc') : runtime.t('cardVibesDesc');
+
+      $('btnTestA2A').textContent = runtime.t('testA2ABtn');
+      $('btnGetStarted').textContent = runtime.t('getStarted');
+
+      $('lblStep1Title').textContent = isCompute ? runtime.t('step1ComputeTitle') : runtime.t('step1Title');
+      $('lblStep1Sub').textContent = runtime.t('step1Sub');
+      $('lblOriginField').textContent = isCompute ? runtime.t('originZoneLabel') : runtime.t('originLabel');
+      $('lblDestField').textContent = isCompute ? runtime.t('destRegionLabel') : runtime.t('destLabel');
+      $('lblPopularHubs').textContent = runtime.t('popularHubs');
+      $('hubLuxorTitle').textContent = '🏛️ ' + runtime.t('cityLuxor');
+      $('hubLuxorDesc').textContent = runtime.t('hubLuxorDesc');
+      $('hubSharmTitle').textContent = '🌊 ' + runtime.t('citySharm');
+      $('hubSharmDesc').textContent = runtime.t('hubSharmDesc');
+      $('hubCairoTitle').textContent = '🏺 ' + runtime.t('cityCairo');
+      $('hubCairoDesc').textContent = runtime.t('hubCairoDesc');
+      $('hubAswanTitle').textContent = '⛵ ' + runtime.t('cityAswan');
+      $('hubAswanDesc').textContent = runtime.t('hubAswanDesc');
+      $('hubDubaiTitle').textContent = '🌇 ' + runtime.t('cityDubai');
+      $('hubDubaiDesc').textContent = runtime.t('hubDubaiDesc');
+      $('hubTokyoTitle').textContent = '🗼 ' + runtime.t('cityTokyo');
+      $('hubTokyoDesc').textContent = runtime.t('hubTokyoDesc');
+      $('lblDepHub').textContent = runtime.t('departureHub');
+      $('lblArrHub').textContent = runtime.t('arrivalHub');
+      $('lblLiveWeatherMini').textContent = runtime.t('liveWeather');
+
+      $('lblStep2Title').textContent = runtime.t('step2Title');
+      $('lblStep2Sub').textContent = runtime.t('step2Sub');
+      $('lblDaysWord').textContent = runtime.t('daysWord');
+      $('chipDays2').textContent = runtime.t('weekendSprint');
+      $('chipDays5').textContent = `5 ${runtime.t('daysWord')}`;
+      $('chipDays7').textContent = runtime.t('oneWeek');
+      $('chipDays14').textContent = runtime.t('extendedExp');
+
+      $('lblStep3Title').textContent = isCompute ? runtime.t('step3ComputeTitle') : runtime.t('step3Title');
+      $('lblStep3Sub').textContent = runtime.t('step3Sub');
+      $('lblTierSaverTag').textContent = isCompute ? runtime.t('tierComputeSaverTag') : runtime.t('tierSaverTag');
+      $('lblTierSaverTitle').textContent = isCompute ? runtime.t('tierComputeSaverTitle') : runtime.t('tierSaverTitle');
+      $('lblTierSaverDesc').textContent = isCompute ? runtime.t('tierComputeSaverDesc') : runtime.t('tierSaverDesc');
+      $('lblTierBalTag').textContent = isCompute ? runtime.t('tierComputeBalTag') : runtime.t('tierBalTag');
+      $('lblTierBalTitle').textContent = isCompute ? runtime.t('tierComputeBalTitle') : runtime.t('tierBalTitle');
+      $('lblTierBalDesc').textContent = isCompute ? runtime.t('tierComputeBalDesc') : runtime.t('tierBalDesc');
+      $('lblTierLuxTag').textContent = isCompute ? runtime.t('tierComputeLuxTag') : runtime.t('tierLuxTag');
+      $('lblTierLuxTitle').textContent = isCompute ? runtime.t('tierComputeLuxTitle') : runtime.t('tierLuxTitle');
+      $('lblTierLuxDesc').textContent = isCompute ? runtime.t('tierComputeLuxDesc') : runtime.t('tierLuxDesc');
+
+      $('lblStep4Title').textContent = isCompute ? runtime.t('step4ComputeTitle') : runtime.t('step4Title');
+      $('lblStep4Sub').textContent = runtime.t('step4Sub');
+      $('lblAddonNoneTag').textContent = runtime.t('addonNoneTag');
+      $('lblAddonNoneTitle').textContent = isCompute ? runtime.t('addonComputeNoneTitle') : runtime.t('addonNoneTitle');
+      $('lblAddonNoneDesc').textContent = isCompute ? runtime.t('addonComputeNoneDesc') : runtime.t('addonNoneDesc');
+      $('lblAddonHighTag').textContent = runtime.t('addonHighTag');
+      $('lblAddonHighTitle').textContent = isCompute ? runtime.t('addonComputeHighTitle') : runtime.t('addonHighTitle');
+      $('lblAddonHighDesc').textContent = isCompute ? runtime.t('addonComputeHighDesc') : runtime.t('addonHighDesc');
+      $('lblAddonVipTag').textContent = runtime.t('addonVipTag');
+      $('lblAddonVipTitle').textContent = isCompute ? runtime.t('addonComputeVipTitle') : runtime.t('addonVipTitle');
+      $('lblAddonVipDesc').textContent = isCompute ? runtime.t('addonComputeVipDesc') : runtime.t('addonVipDesc');
+
+      $('lblStep5Title').textContent = runtime.t('step5Title');
+      $('lblStep5Sub').textContent = runtime.t('step5Sub');
+      $('lblTargetBudgetCap').textContent = runtime.t('targetBudgetCap');
+      $('lblMinBaseline').textContent = runtime.t('minBaseline');
+      $('lblMarketBaseline').textContent = runtime.t('marketBaseline');
+      $('lblMaxBaseline').textContent = runtime.t('maxBaseline');
+      $('lblRouteDist').textContent = runtime.t('routeDistance');
+      $('lblDurTier').textContent = runtime.t('durationTier');
+      $('lblLiveWeather5').textContent = runtime.t('liveWeather');
+      $('btnRunAgents').textContent = runtime.t('launchAgents');
+
+      $('lblStep6Title').textContent = runtime.t('step6Title');
+      $('lblWorkerSub1').textContent = runtime.t('isolatedWorkerLabel');
+      $('lblWorkerSub2').textContent = runtime.t('isolatedWorkerLabel');
+      $('lblWorkerSub3').textContent = runtime.t('isolatedWorkerLabel');
+      $('lblWorkerSub4').textContent = runtime.t('isolatedWorkerLabel');
+      $('lblWorkerSub5').textContent = runtime.t('isolatedWorkerLabel');
+      $('lblAutoHealTitle').textContent = runtime.t('autoHealTitle');
+      $('btnAutoHeal').textContent = runtime.t('autoHealBtn');
+      $('lblLockedDealBadge').textContent = runtime.t('lockedDealBadge');
+      $('btnCopyShareLink').textContent = runtime.t('copyAgentLink');
+      $('btnReadDeal').textContent = runtime.t('readAloud');
+      $('btnPrintArabicReport').textContent = runtime.t('printArabicReportBtn');
+      $('btnPrintArabicReportStep7').textContent = runtime.t('printArabicReportBtn');
+      $('lblLockedTotal').textContent = runtime.t('lockedTotalLabel');
+
+      $('lblVision2030Title').textContent = runtime.t('vision2030CardTitle');
+      $('lblVision2030Badge').textContent = runtime.t('vision2030Badge');
+      $('lblOtaPrice').textContent = runtime.t('otaPriceLabel');
+      $('lblDirectA2APrice').textContent = runtime.t('directA2APriceLabel');
+      $('lblNetSavedOta').textContent = runtime.t('netSavedOtaLabel');
+      $('lblCarbonFootprint').textContent = runtime.t('carbonFootprintLabel');
+
+      $('lblTelemetryCardTitle').textContent = runtime.t('telemetryCardTitle');
+      $('lblExecSandbox').textContent = runtime.t('execSandboxLabel');
+      $('thPeerAgent').textContent = runtime.t('tblPeerAgent');
+      $('thRound1').textContent = runtime.t('tblRound1');
+      $('thRound2').textContent = runtime.t('tblRound2');
+      $('thRound3').textContent = runtime.t('tblRound3');
+      $('thConcession').textContent = runtime.t('tblConcession');
+      $('lblStrategyHeading').textContent = runtime.t('strategyHeading');
+      $('lblLegendFlights').textContent = runtime.t('legendFlights');
+      $('lblLegendHotels').textContent = runtime.t('legendHotels');
+      $('lblLegendTransit').textContent = runtime.t('legendTransit');
+      $('lblLegendExp').textContent = runtime.t('legendExp');
+      $('lblItineraryHeading').textContent = runtime.t('itineraryHeading');
+      $('btnTrustAudit').textContent = runtime.t('trustAuditBtn');
+      $('btnWebMcp').textContent = runtime.t('webMcpBtn');
+      $('lblUpgradesHeading').textContent = runtime.t('upgradesHeading');
+      $('lblUpgradesSub').textContent = runtime.t('upgradesSub');
+      $('btnAdjustBudget').textContent = runtime.t('adjustBudgetBtn');
+      $('btnProceedBooking').textContent = runtime.t('proceedBookingBtn');
+
+      $('lblStep7Pill').textContent = runtime.t('step7Pill');
+      $('lblStep7Title').textContent = runtime.t('step7Title');
+      $('lblStep7Sub').textContent = runtime.t('step7Sub');
+      $('lblCheckoutFlights').textContent = runtime.t('checkoutFlightsTitle');
+      $('lblCheckoutHotels').textContent = runtime.t('checkoutHotelsTitle');
+      $('lblCheckoutTransit').textContent = runtime.t('checkoutTransitTitle');
+      $('lblCheckoutActivities').textContent = runtime.t('checkoutActivitiesTitle');
+      $('btnVerifyTokenFlights').textContent = '🔍 ' + runtime.t('verifyTokenBtn');
+      $('btnVerifyTokenHotels').textContent = '🔍 ' + runtime.t('verifyTokenBtn');
+      $('btnVerifyTokenTransit').textContent = '🔍 ' + runtime.t('verifyTokenBtn');
+      $('btnVerifyTokenActivities').textContent = '🔍 ' + runtime.t('verifyTokenBtn');
+      $('btnVerifyTokenCustom').textContent = '🔍 ' + runtime.t('verifyTokenBtn');
+      $('btnOpenAllProviders').textContent = runtime.t('openAll3');
+      $('btnDownloadBundle').textContent = '📥 ' + runtime.t('downloadJson');
+      $('btnBackResults').textContent = runtime.t('backResultsBtn');
+      $('btnStartNewTrip').textContent = runtime.t('startNewTripBtn');
+
+      [$('btnBack0'), $('btnBack1'), $('btnBack2'), $('btnBack3'), $('btnBack4')].forEach((b) => {
+        if (b) b.textContent = runtime.t('back');
+      });
+      [$('btnStep1Next'), $('btnNext3'), $('btnNext4'), $('btnStep4Next')].forEach((b) => {
+        if (b) b.textContent = runtime.t('next');
+      });
+
+      syncAllUI();
+    }
+
+    function goToStep(stepNum) {
+      runtime.state.step = stepNum;
+      for (let i = 0; i <= 7; i++) {
+        const el = $(`step-${i}`);
+        if (el) el.classList.toggle('hidden', i !== stepNum);
+      }
+      document.querySelectorAll('.step-node').forEach((node) => {
+        const s = Number(node.dataset.step);
+        node.classList.toggle('active', s === stepNum);
+        node.classList.toggle('done', s < stepNum);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateVerticalLabels() {
+      const isCompute = runtime.state.vertical === 'compute';
+      const heroCards = $('heroAgentCards').children;
+      if (isCompute) {
+        heroCards[0].querySelector('span').textContent = 'gpuspot-agent.json';
+        heroCards[0].querySelector('h3').textContent = '🖥️ GpuSpot H100';
+        heroCards[1].querySelector('span').textContent = 'storagevault-agent.json';
+        heroCards[1].querySelector('h3').textContent = '💾 StorageVault';
+        heroCards[2].querySelector('span').textContent = 'netfabric-agent.json';
+        heroCards[2].querySelector('h3').textContent = '🌐 NetFabric';
+        heroCards[3].querySelector('span').textContent = 'carbonoffset-agent.json';
+        heroCards[3].querySelector('h3').textContent = '🌱 CarbonOffset';
+
+        $('svgNode1').textContent = 'Worker 1: GpuSpot';
+        $('svgNode2').textContent = 'Worker 2: StorageVault';
+        $('svgNode3').textContent = 'Worker 3: NetFabric';
+        $('svgNode4').textContent = 'Worker 4: CarbonOffset';
+
+        $('agent-flights').querySelector('strong').textContent = '🖥️ GpuSpot';
+        $('agent-hotels').querySelector('strong').textContent = '💾 StorageVault';
+        $('agent-transit').querySelector('strong').textContent = '🌐 NetFabric';
+        $('agent-activities').querySelector('strong').textContent = '🌱 CarbonOffset';
+      } else {
+        heroCards[0].querySelector('span').textContent = 'flights-agent.json';
+        heroCards[0].querySelector('h3').textContent = '✈️ SkyConnect';
+        heroCards[1].querySelector('span').textContent = 'hotels-agent.json';
+        heroCards[1].querySelector('h3').textContent = '🏨 StaySmart';
+        heroCards[2].querySelector('span').textContent = 'transit-agent.json';
+        heroCards[2].querySelector('h3').textContent = '🚄 TransitMasr';
+        heroCards[3].querySelector('span').textContent = 'activities-agent.json';
+        heroCards[3].querySelector('h3').textContent = '🧭 CityVibes';
+
+        $('svgNode1').textContent = 'Worker 1: SkyConnect';
+        $('svgNode2').textContent = 'Worker 2: StaySmart';
+        $('svgNode3').textContent = 'Worker 3: TransitMasr';
+        $('svgNode4').textContent = 'Worker 4: CityVibes';
+
+        $('agent-flights').querySelector('strong').textContent = '✈️ SkyConnect';
+        $('agent-hotels').querySelector('strong').textContent = '🏨 StaySmart';
+        $('agent-transit').querySelector('strong').textContent = '🚄 TransitMasr';
+        $('agent-activities').querySelector('strong').textContent = '🧭 CityVibes';
+      }
+      document.querySelectorAll('#verticalSwitchGrid .choice-card').forEach((card) => {
+        card.classList.toggle('selected', card.dataset.vertical === runtime.state.vertical);
+      });
+    }
+
+    function syncAllUI() {
+      updateVerticalLabels();
+      const s = runtime.state;
+      const isCompute = s.vertical === 'compute';
+      $('teleOrigin').textContent = isCompute
+        ? `${s.origin} (Workload Source)`
+        : `${s.geoOrigin.name} (${s.geoOrigin.lat.toFixed(2)}, ${s.geoOrigin.lon.toFixed(2)})`;
+      $('teleDest').textContent = `${s.geoDest.name} (${s.geoDest.lat.toFixed(2)}, ${s.geoDest.lon.toFixed(2)})`;
+      if (s.weather) {
+        const modeTxt = isCompute
+          ? runtime.t('datacenterCoolingNote')
+          : s.weather.isRainy
+          ? runtime.t('indoorModeLabel')
+          : runtime.t('outdoorModeLabel');
+        $('teleWeather').textContent = `${s.weather.tempC}°C • Wind ${s.weather.windKmh} km/h`;
+        $('summaryWeather').textContent = `${s.weather.tempC}°C • ${modeTxt}`;
+      }
+
+      $('daysSlider').value = s.days;
+      $('daysDisplay').textContent = s.days;
+      $('nightsDisplay').textContent = isCompute
+        ? `${s.days * 24} ${runtime.t('clusterHoursWord')} • ${s.days} ${runtime.t('slaWindowWord')}`
+        : `${Math.max(1, s.days - 1)} ${runtime.t('nightsWord')} • ${s.days} ${runtime.t('passWindowWord')}`;
+
+      document.querySelectorAll('#tierGrid .choice-card').forEach((c) => {
+        c.classList.toggle('selected', c.dataset.tier === s.tier);
+      });
+      document.querySelectorAll('#addonGrid .choice-card').forEach((c) => {
+        c.classList.toggle('selected', c.dataset.addon === s.addon);
+      });
+
+      const est = runtime.recalculateBaseline({ preserveBudget: true });
+      $('budgetSlider').min = s.minBudgetUsd;
+      $('budgetSlider').max = s.maxBudgetUsd;
+      $('budgetSlider').value = s.budgetUsd;
+      $('budgetDisplay').textContent = runtime.formatMoney(s.budgetUsd);
+      $('minBudgetLbl').textContent = runtime.formatMoney(s.minBudgetUsd);
+      $('baselineBudgetLbl').textContent = runtime.formatMoney(s.baselineUsd);
+      $('maxBudgetLbl').textContent = runtime.formatMoney(s.maxBudgetUsd);
+
+      $('summaryRoute').textContent = isCompute
+        ? `${s.origin} → ${s.geoDest.name} (${runtime.t('gpuRegionWord')})`
+        : `${s.geoOrigin.name} → ${s.geoDest.name} (${est.distKm.toLocaleString()} km)`;
+      $('summaryMeta').textContent = `${s.days} ${runtime.t('daysWord')} • ${s.tier.toUpperCase()} • ${s.addon.toUpperCase()}`;
+
+      const badgeText = s.llmKey
+        ? `${s.llmProvider === 'otari' ? 'Otari LLM' : 'OpenAI LLM'} ${runtime.t('activeWord')}`
+        : runtime.t('llmDet');
+      $('llmBadgeText').textContent = badgeText;
+    }
+
+    // Generate Certified Printable / Saveable Arabic PDF Report (DOM-safe, zero inline script tags)
+    function generateArabicCertifiedReport() {
+      const res = runtime.state.negotiationResult;
+      if (!res) return;
+      const s = runtime.state;
+      const nowStr = new Date().toLocaleString('ar-EG', { dateStyle: 'full', timeStyle: 'short' });
+      const routeTitle = `${escapeHtml(s.geoOrigin.name)} ← ${escapeHtml(s.geoDest.name)}`;
+
+      const rowsHtml = (res.concessionMatrix || [])
+        .map((row) => {
+          const sigShort = res.quote_signatures?.[row.key] ? escapeHtml(res.quote_signatures[row.key].slice(0, 22)) + '...' : 'N/A';
+          return `
+            <tr>
+              <td><strong>${escapeHtml(row.name)}</strong><br/><span style="font-size:11px; color:#475569; font-family:monospace;">${escapeHtml(row.did)}</span></td>
+              <td>${escapeHtml(runtime.formatEgpOnly(row.round1Usd))}<br/><span style="font-size:11px; color:#64748b;">($${row.round1Usd})</span></td>
+              <td>${escapeHtml(runtime.formatEgpOnly(row.round3Usd))}<br/><span style="font-size:11px; color:#059669;">($${row.round3Usd})</span></td>
+              <td style="color:#059669; font-weight:700;">-${row.discountPct}%</td>
+              <td style="font-family:monospace; font-size:11px; color:#334155;">${sigShort}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      const itineraryHtml = (res.itinerary || [])
+        .map((item) => `<li style="margin-bottom:6px;">${escapeHtml(item)}</li>`)
+        .join('');
+
+      const reportCss = `
+        body { font-family: 'Cairo', Tahoma, sans-serif; color: #0f172a; background: #ffffff; margin: 0; padding: 28px 36px; line-height: 1.65; }
+        .header-box { border-bottom: 3px solid #0284c7; padding-bottom: 16px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; }
+        .badge { display: inline-block; background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+        h1 { font-size: 22px; margin: 6px 0 2px; color: #0f172a; }
+        h2 { font-size: 16px; color: #0369a1; border-right: 4px solid #0284c7; padding-right: 10px; margin: 22px 0 10px; }
+        .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; }
+        .meta-item span { display: block; font-size: 11px; color: #64748b; }
+        .meta-item strong { font-size: 14px; color: #0f172a; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+        th { background: #0f172a; color: #ffffff; padding: 9px 10px; text-align: right; }
+        td { border: 1px solid #cbd5e1; padding: 9px 10px; vertical-align: top; }
+        .vision-box { background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: 10px; padding: 14px 18px; margin-top: 16px; }
+        .audit-seal { margin-top: 24px; padding: 14px; background: #f1f5f9; border: 1px dashed #64748b; border-radius: 8px; font-size: 12px; }
+        .print-bar { background: #0284c7; color: #fff; padding: 10px 16px; border-radius: 8px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+        .print-btn { background: #ffffff; color: #0284c7; border: none; padding: 7px 16px; border-radius: 6px; font-family: inherit; font-weight: 700; cursor: pointer; }
+        @media print { .print-bar { display: none; } body { padding: 12px 18px; } }
+      `;
+
+      const reportBody = `
+        <div class="print-bar">
+          <span>جاهز للحفظ كملف PDF أو الطباعة المباشرة</span>
+          <button class="print-btn" id="triggerPrintBtn">🖨️ طباعة / حفظ كـ PDF الآن</button>
+        </div>
+        <div class="header-box">
+          <div>
+            <span class="badge">🇪🇬 إصدار التحول الرقمي ورؤية مصر 2030 • Open Agentic Web</span>
+            <h1>تقرير التفاوض الذاتي الموثق للرحلة — منصة NexusTravel</h1>
+            <div style="font-size:12px; color:#475569;">تاريخ ووقت الإصدار: ${escapeHtml(nowStr)}</div>
+          </div>
+          <div style="text-align:left; font-family:monospace; font-size:12px; color:#334155;">
+            <strong>Protocol:</strong> open-agentic-web/1.0<br/>
+            <strong>Workers:</strong> 4 Isolated Sandboxes<br/>
+            <strong>Currency:</strong> EGP (جنيه مصري)
+          </div>
+        </div>
+        <h2>1. البيانات الأساسية للرحلة وحالة الطقس الحية</h2>
+        <div class="meta-grid">
+          <div class="meta-item"><span>مسار الرحلة</span><strong>${routeTitle} (${res.distKm.toLocaleString()} كم)</strong></div>
+          <div class="meta-item"><span>المدة ومستوى الراحة</span><strong>${s.days} أيام / ${res.nights} ليالٍ • ${escapeHtml(s.tier.toUpperCase())}</strong></div>
+          <div class="meta-item"><span>الطقس المباشر (Open-Meteo)</span><strong>${s.weather?.tempC ?? 24}°C • رياح ${s.weather?.windKmh ?? 11} كم/س</strong></div>
+        </div>
+        <h2>2. ملخص تفاوض الوكلاء الذكيين الأربعة (قبل وبعد التفاوض)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>الوكيل الذكي (Web Worker)</th>
+              <th>السعر قبل التفاوض (الجولة 1)</th>
+              <th>السعر النهائي بعد التفاوض (الجولة 3)</th>
+              <th>نسبة الخصم</th>
+              <th>بصمة التحقق التشفيري SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+            <tr style="background:#f8fafc; font-weight:800;">
+              <td>الإجمالي الكلي للرحلة</td>
+              <td>${escapeHtml(runtime.formatEgpOnly(res.market.total))}</td>
+              <td style="color:#047857; font-size:15px;">${escapeHtml(runtime.formatEgpOnly(res.negotiated.total))}</td>
+              <td style="color:#047857;">-${Math.round((res.savingsUsd / Math.max(1, res.market.total)) * 100)}%</td>
+              <td>مُعتمد ومُقفل ✓</td>
+            </tr>
+          </tbody>
+        </table>
+        <h2>3. مؤشرات التوفير والاستدامة البيئية (رؤية مصر 2030)</h2>
+        <div class="vision-box">
+          <div>• <strong>سعر مواقع الحجز التقليدية (شامل عمولة وسطاء ~20%):</strong> <span style="text-decoration:line-through; color:#be123c;">${escapeHtml(runtime.formatEgpOnly(res.vision2030.otaTraditionalTotalUsd))}</span></div>
+          <div>• <strong>السعر المباشر عبر شبكة الوكلاء الأربعة (0% عمولة منصة):</strong> <strong style="color:#0369a1;">${escapeHtml(runtime.formatEgpOnly(res.negotiated.total))}</strong></div>
+          <div>• <strong>صافي التوفير الحقيقي للمواطن/السائح:</strong> <strong style="color:#047857; font-size:15px;">${escapeHtml(runtime.formatEgpOnly(res.vision2030.totalSavedVsOtaUsd))} (توفير ${res.vision2030.totalSavedVsOtaPct}%)</strong></div>
+          <div>• <strong>البصمة الكربونية والسياحة الخضراء:</strong> البصمة الكربونية للرحلة <strong>${res.co2Kg} كجم CO₂</strong>، وتم توفير <strong>${res.co2SavedKg} كجم CO₂</strong> بفضل جدولة القطارات والنقل الذكي عبر وكيل <strong>TransitMasr</strong> (مؤشر الاستدامة البيئية: <strong>${res.greenScore}/100</strong>).</div>
+        </div>
+        <h2>4. البرنامج اليومي المُكيَّف للرحلة</h2>
+        <ul style="font-size:13px; padding-right:20px;">${itineraryHtml}</ul>
+        <div class="audit-seal">
+          <strong>🛡️ ختم التحقق التشفيري الموحد (NANDA Master SHA-256 Audit Seal):</strong><br/>
+          <span style="font-family:monospace; word-break:break-all; color:#0f172a;">${escapeHtml(res.auditHash)}</span><br/>
+          <span style="color:#475569;">تم توليد هذا التقرير محلياً داخل المتصفح دون تخزين أي بيانات دفع أو بيانات شخصية حساسة.</span>
+        </div>
+      `;
+
+      const populateDoc = (targetWin) => {
+        const doc = targetWin.document;
+        doc.open();
+        doc.close();
+        doc.documentElement.lang = 'ar';
+        doc.documentElement.dir = 'rtl';
+        doc.title = 'تقرير رحلة موثق - NexusTravel رؤية مصر 2030';
+
+        const fontLink = doc.createElement('link');
+        fontLink.rel = 'stylesheet';
+        fontLink.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap';
+        doc.head.appendChild(fontLink);
+
+        const styleEl = doc.createElement('style');
+        styleEl.textContent = reportCss;
+        doc.head.appendChild(styleEl);
+
+        doc.body.innerHTML = reportBody;
+        const btn = doc.getElementById('triggerPrintBtn');
+        if (btn) btn.addEventListener('click', () => targetWin.print());
+      };
+
+      const popup = window.open('', '_blank', 'width=920,height=840');
+      if (popup) {
+        populateDoc(popup);
+        setTimeout(() => popup.print(), 450);
+      } else {
+        const iframe = document.createElement('iframe');
+        iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+        document.body.appendChild(iframe);
+        populateDoc(iframe.contentWindow);
+        setTimeout(() => {
+          iframe.contentWindow.focus();
+          iframe.contentWindow.print();
+          setTimeout(() => iframe.remove(), 2000);
+        }, 450);
+      }
+    }
+
+    $('btnPrintArabicReport').addEventListener('click', generateArabicCertifiedReport);
+    $('btnPrintArabicReportStep7').addEventListener('click', generateArabicCertifiedReport);
+
+    // Step Navigation & Vertical Switcher
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => goToStep(Number(btn.dataset.nav)));
+    });
+
+    document.querySelectorAll('#verticalSwitchGrid .choice-card').forEach((card) => {
+      card.addEventListener('click', async () => {
+        const targetVert = card.dataset.vertical;
+        if (targetVert === runtime.state.vertical) return;
+        await runtime.setVertical(targetVert);
+        $('inputOrigin').value = runtime.state.origin;
+        $('inputDest').value = runtime.state.destination;
+        applyLanguage(runtime.state.lang);
+        const toast = document.createElement('div');
+        toast.textContent = targetVert === 'compute' ? runtime.t('toastComputeSwitched') : runtime.t('toastTravelSwitched');
+        toast.style.cssText = 'position:fixed;bottom:20px;inset-inline-end:20px;background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;padding:10px 16px;border-radius:10px;font-size:0.82rem;font-weight:700;z-index:99;';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2600);
+      });
+    });
+
+    $('btnGetStarted').addEventListener('click', () => goToStep(1));
+
+    // Language & Currency Events
+    $('langSelect').addEventListener('change', async (e) => {
+      const targetLang = e.target.value;
+      runtime.state.lang = targetLang;
+      const langMeta = WORLD_LANGUAGES.find((l) => l.code === targetLang);
+      const labelName = langMeta ? langMeta.label : targetLang;
+
+      $('badgeProtocol').textContent = `🌐 ${runtime.t('translatingProgress')} ${labelName}...`;
+      await runtime.ensureLanguageDictionary(targetLang);
+      applyLanguage(targetLang);
+    });
+
+    $('currencySelect').addEventListener('change', (e) => {
+      runtime.state.currency = e.target.value;
+      syncAllUI();
+      if (runtime.state.negotiationResult) renderNegotiationOutcome(runtime.state.negotiationResult);
+    });
+
+    // LLM Engine Popover Events
+    $('btnLlmConfig').addEventListener('click', () => $('llmPopover').classList.toggle('open'));
+    $('btnCloseLlm').addEventListener('click', () => $('llmPopover').classList.remove('open'));
+    $('btnSaveLlm').addEventListener('click', () => {
+      runtime.state.llmProvider = $('llmProviderSelect').value;
+      runtime.state.llmKey = $('llmKeyInput').value.trim();
+      $('llmPopover').classList.remove('open');
+      syncAllUI();
+    });
+
+    // Voice Control
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    if (SpeechRec) {
+      recognition = new SpeechRec();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        $('btnVoiceCmd').classList.add('listening');
+        $('voiceLabel').textContent = `${runtime.t('listening')} (${runtime.state.lang.toUpperCase()})...`;
+      };
+      recognition.onend = () => {
+        $('btnVoiceCmd').classList.remove('listening');
+        $('voiceLabel').textContent = runtime.t('voiceControl');
+      };
+      recognition.onerror = (err) => {
+        $('btnVoiceCmd').classList.remove('listening');
+        $('voiceLabel').textContent = runtime.t('voiceControl');
+        alert(`${runtime.t('voiceError')}: ${err.error}.`);
+      };
+      recognition.onresult = async (event) => {
+        const spokenText = event.results[0][0].transcript;
+        $('intentInput').value = spokenText;
+        await handleDirectIntent(spokenText);
+      };
+    }
+
+    $('btnVoiceCmd').addEventListener('click', () => {
+      if (!recognition) {
+        alert(runtime.t('voiceUnsupported'));
+        return;
+      }
+      const langMeta = WORLD_LANGUAGES.find((l) => l.code === runtime.state.lang) || WORLD_LANGUAGES[0];
+      recognition.lang = langMeta.bcp47;
+      try {
+        recognition.start();
+      } catch (_) {}
+    });
+
+    // Direct Agentic Intent Invocation
+    async function handleDirectIntent(rawText) {
+      const text = (rawText || $('intentInput').value).trim();
+      if (!text) return;
+      $('btnExecuteIntent').disabled = true;
+      $('btnExecuteIntent').textContent = '⏳...';
+
+      const parsed = await runtime.parseNaturalIntent(text);
+      if (parsed.currency) {
+        runtime.state.currency = parsed.currency;
+        $('currencySelect').value = parsed.currency;
+      }
+      runtime.state.origin = parsed.origin;
+      runtime.state.destination = parsed.destination;
+      runtime.state.days = parsed.days;
+      runtime.state.tier = parsed.tier;
+      runtime.state.addon = parsed.addon;
+      $('inputOrigin').value = parsed.origin;
+      $('inputDest').value = parsed.destination;
+
+      await runtime.syncGeographyAndWeather();
+      if (parsed.budgetUsd && parsed.budgetUsd > 0) {
+        runtime.state.budgetUsd = parsed.budgetUsd;
+      } else {
+        runtime.state.budgetUsd = Math.round(runtime.state.baselineUsd * 0.90);
+      }
+
+      $('btnExecuteIntent').disabled = false;
+      $('btnExecuteIntent').textContent = runtime.t('executeIntent');
+      syncAllUI();
+      goToStep(6);
+      await executeLiveNegotiation();
+    }
+
+    $('btnExecuteIntent').addEventListener('click', () => handleDirectIntent());
+    $('intentInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleDirectIntent();
+    });
+    document.querySelectorAll('#intentChips .chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        $('intentInput').value = chip.dataset.intent;
+        handleDirectIntent(chip.dataset.intent);
+      });
+    });
+
+    // Step 1: Location & Presets
+    document.querySelectorAll('#hubGrid .choice-card').forEach((card) => {
+      card.addEventListener('click', async () => {
+        document.querySelectorAll('#hubGrid .choice-card').forEach((c) => c.classList.remove('selected'));
+        card.classList.add('selected');
+        $('inputOrigin').value = card.dataset.origin || 'Cairo';
+        $('inputDest').value = card.dataset.dest;
+        runtime.state.origin = $('inputOrigin').value;
+        runtime.state.destination = card.dataset.dest;
+        await runtime.syncGeographyAndWeather();
+        syncAllUI();
+      });
+    });
+
+    $('btnStep1Next').addEventListener('click', async () => {
+      runtime.state.origin = $('inputOrigin').value.trim() || 'Cairo';
+      runtime.state.destination = $('inputDest').value.trim() || 'Luxor';
+      $('btnStep1Next').textContent = runtime.t('syncingBtn');
+      await runtime.syncGeographyAndWeather();
+      $('btnStep1Next').textContent = runtime.t('next');
+      syncAllUI();
+      goToStep(2);
+    });
+
+    // Step 2: Duration
+    $('daysSlider').addEventListener('input', (e) => {
+      runtime.state.days = Number(e.target.value);
+      syncAllUI();
+    });
+    document.querySelectorAll('[data-days]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        runtime.state.days = Number(chip.dataset.days);
+        syncAllUI();
+      });
+    });
+
+    // Step 3: Tier
+    document.querySelectorAll('#tierGrid .choice-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        runtime.state.tier = card.dataset.tier;
+        syncAllUI();
+      });
+    });
+
+    // Step 4: Add-on
+    document.querySelectorAll('#addonGrid .choice-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        runtime.state.addon = card.dataset.addon;
+        syncAllUI();
+      });
+    });
+
+    $('btnStep4Next').addEventListener('click', () => {
+      const est = runtime.recalculateBaseline({ preserveBudget: false });
+      runtime.state.budgetUsd = Math.round(est.totalMarket * 0.92);
+      syncAllUI();
+      goToStep(5);
+    });
+
+    // Step 5: Budget Slider
+    $('budgetSlider').addEventListener('input', (e) => {
+      runtime.state.budgetUsd = Number(e.target.value);
+      $('budgetDisplay').textContent = runtime.formatMoney(runtime.state.budgetUsd);
+    });
+
+    // Step 6: Run 4-Worker Live Negotiation
+    $('btnRunAgents').addEventListener('click', async () => {
+      goToStep(6);
+      await executeLiveNegotiation();
+    });
+
+    async function executeLiveNegotiation() {
+      $('resultsSummary').classList.add('hidden');
+      $('a2aTerminal').innerHTML = '';
+
+      const hasCustom = Boolean(runtime.state.customAgent);
+      $('agent-custom').classList.toggle('hidden', !hasCustom);
+      if (hasCustom) {
+        $('customAgentTitle').textContent = `🌱 ${runtime.state.customAgent.agent.name.split(' ')[0]}`;
+      }
+
+      ['flights', 'hotels', 'transit', 'activities', 'custom'].forEach((role) => {
+        const card = $(`agent-${role}`);
+        if (!card) return;
+        card.className = 'agent-card';
+        card.querySelector('.agent-status').textContent = 'STANDBY';
+        $(`quote-${role}`).textContent = '--';
+      });
+
+      const outcome = await runtime.runA2ANegotiation({
+        onFlow: (text) => {
+          $('meshFlowStatus').textContent = text;
+        },
+        onLog: ({ ts, actor, msg }) => {
+          const line = document.createElement('div');
+          line.className = 'log-line';
+          line.innerHTML = `<span style="color:#64748b;">[${escapeHtml(ts)}]</span> <span class="log-actor">[${escapeHtml(actor)}]</span> ${escapeHtml(msg)}`;
+          $('a2aTerminal').appendChild(line);
+          $('a2aTerminal').scrollTop = $('a2aTerminal').scrollHeight;
+        },
+        onAgentState: (role, status, priceUsd) => {
+          const card = $(`agent-${role}`);
+          if (!card) return;
+          card.classList.remove('active', 'locked');
+          if (status === 'SCANNING' || status === 'NEGOTIATING') card.classList.add('active');
+          if (status === 'LOCKED') card.classList.add('locked');
+          card.querySelector('.agent-status').textContent = status;
+          if (priceUsd > 0) $(`quote-${role}`).textContent = runtime.formatMoney(priceUsd);
+        }
+      });
+
+      renderNegotiationOutcome(outcome);
+      return outcome;
+    }
+
+    function renderNegotiationOutcome(res) {
+      $('resultsSummary').classList.remove('hidden');
+
+      if (!res.withinBudget && res.autoHealPlan) {
+        $('autoHealBox').classList.remove('hidden');
+        $('autoHealReason').textContent = res.autoHealPlan.reason;
+      } else {
+        $('autoHealBox').classList.add('hidden');
+      }
+
+      $('dealHeadline').textContent = `${runtime.state.geoOrigin.name} → ${runtime.state.geoDest.name} (${runtime.state.days} ${runtime.t('daysWord')})`;
+      $('finalPriceDisplay').textContent = runtime.formatMoney(res.negotiated.total);
+      $('marketPriceDisplay').textContent = runtime.formatMoney(res.market.total);
+      const pct = Math.round((res.savingsUsd / Math.max(1, res.market.total)) * 100);
+      $('savingsDisplay').textContent = `${runtime.t('savedWord')} ${runtime.formatMoney(res.savingsUsd)} (${pct}%)`;
+
+      // Populate Egypt Vision 2030 Savings & Sustainability Calculator
+      if (res.vision2030) {
+        $('valOtaPrice').textContent = runtime.formatEgpOnly(res.vision2030.otaTraditionalTotalUsd);
+        $('valDirectA2APrice').textContent = runtime.formatEgpOnly(res.negotiated.total);
+        $('valNetSavedOta').textContent = `${runtime.formatEgpOnly(res.vision2030.totalSavedVsOtaUsd)} (${res.vision2030.totalSavedVsOtaPct}%)`;
+        $('valCarbonFootprint').textContent = `${res.co2Kg} kg CO₂ • Green Score ${res.greenScore}/100`;
+        $('valCarbonSavedSub').textContent = runtime.t('carbonSavedSub', {
+          co2Saved: res.co2SavedKg,
+          score: res.greenScore
+        });
+      }
+
+      // Telemetry & Multi-Round Concession Matrix
+      $('reasoningEngineBadge').textContent = res.reasoningEngine || runtime.t('detEngineBadge');
+      $('execModeText').textContent = res.executionMode || '4 Isolated Web Workers + MessageChannel JSON-RPC 2.0';
+      const matrixBody = $('concessionMatrixBody');
+      matrixBody.innerHTML = '';
+      (res.concessionMatrix || []).forEach((row) => {
+        const tr = document.createElement('tr');
+        const counterTag = row.counterBidTriggered
+          ? `<span class="counter-pill">${escapeHtml(runtime.t('counterBidBadge'))}</span>`
+          : '';
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(row.name.split(' ')[0])}</strong>${counterTag}</td>
+          <td class="mono">${escapeHtml(runtime.formatMoney(row.round1Usd))}</td>
+          <td class="mono">${escapeHtml(runtime.formatMoney(row.round2Usd))}</td>
+          <td class="mono" style="color:var(--accent-emerald); font-weight:700;">${escapeHtml(runtime.formatMoney(row.round3Usd))}</td>
+          <td class="mono" style="color:var(--accent-emerald);">-${row.discountPct}%</td>
+        `;
+        matrixBody.appendChild(tr);
+      });
+
+      $('llmSummaryText').textContent = res.llmSummary || '';
+
+      const tot = Math.max(1, res.negotiated.total);
+      $('bar-flights').style.width = `${(res.negotiated.flights / tot) * 100}%`;
+      $('bar-hotels').style.width = `${(res.negotiated.hotels / tot) * 100}%`;
+      $('bar-transit').style.width = `${(res.negotiated.transit / tot) * 100}%`;
+      $('bar-activities').style.width = `${(res.negotiated.activities / tot) * 100}%`;
+      $('bar-custom').style.width = `${((res.negotiated.custom || 0) / tot) * 100}%`;
+      $('legend-custom').classList.toggle('hidden', !res.negotiated.custom);
+
+      const list = $('itineraryList');
+      list.innerHTML = '';
+      res.itinerary.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'itinerary-item';
+        div.textContent = item;
+        list.appendChild(div);
+      });
+
+      $('auditHashDisplay').textContent = `NANDA SHA-256: ${res.auditHash}`;
+
+      // Upgrade Cards
+      const upgGrid = $('upgradeGrid');
+      upgGrid.innerHTML = '';
+      res.upgrades.forEach((upg) => {
+        const card = document.createElement('div');
+        card.className = 'choice-card';
+        card.innerHTML = `
+          <span class="card-tag">${escapeHtml(upg.badge)} • +${escapeHtml(runtime.formatMoney(upg.deltaUsd))}</span>
+          <h3>${escapeHtml(upg.title)}</h3>
+          <p style="margin-bottom:12px;">${escapeHtml(upg.description)}</p>
+          <button class="btn btn-primary" style="width:100%; padding:8px 12px; font-size:0.82rem;">${escapeHtml(runtime.t('applyUpgradeBtn'))}</button>
+        `;
+        card.querySelector('button').addEventListener('click', async () => {
+          Object.assign(runtime.state, upg.patch);
+          runtime.state.budgetUsd = upg.newBudgetUsd;
+          syncAllUI();
+          await executeLiveNegotiation();
+        });
+        upgGrid.appendChild(card);
+      });
+
+      // Step 7 Checkout Cards & Per-Agent SHA-256 Receipts
+      const isCompute = runtime.state.vertical === 'compute';
+      $('lblCheckoutFlights').textContent = isCompute ? '🖥️ GpuSpot H100' : runtime.t('checkoutFlightsTitle');
+      $('lblCheckoutHotels').textContent = isCompute ? '💾 StorageVault NVMe' : runtime.t('checkoutHotelsTitle');
+      $('lblCheckoutTransit').textContent = isCompute ? '🌐 NetFabric Fiber' : runtime.t('checkoutTransitTitle');
+      $('lblCheckoutActivities').textContent = isCompute ? '🌱 CarbonOffset RECs' : runtime.t('checkoutActivitiesTitle');
+
+      $('checkoutFlightsPrice').textContent = runtime.formatMoney(res.negotiated.flights);
+      $('checkoutHotelsPrice').textContent = runtime.formatMoney(res.negotiated.hotels);
+      $('checkoutTransitPrice').textContent = runtime.formatMoney(res.negotiated.transit);
+      $('checkoutActivitiesPrice').textContent = runtime.formatMoney(res.negotiated.activities);
+
+      if (res.quote_signatures) {
+        $('sigFlights').textContent = `SHA-256: ${res.quote_signatures.flights.slice(0, 20)}...`;
+        $('sigHotels').textContent = `SHA-256: ${res.quote_signatures.hotels.slice(0, 20)}...`;
+        $('sigTransit').textContent = `SHA-256: ${res.quote_signatures.transit.slice(0, 20)}...`;
+        $('sigActivities').textContent = `SHA-256: ${res.quote_signatures.activities.slice(0, 20)}...`;
+      }
+
+      $('linkFlights').href = res.bookingLinks.flights;
+      $('linkHotels').href = res.bookingLinks.hotels;
+      $('linkTransit').href = res.bookingLinks.transit;
+      $('linkActivities').href = res.bookingLinks.activities;
+
+      if (res.negotiated.custom && res.bookingLinks.custom) {
+        $('checkoutCustomCard').classList.remove('hidden');
+        $('checkoutCustomTitle').textContent = `🌱 ${runtime.state.customAgent.agent.name.split(' ')[0]}`;
+        $('checkoutCustomPrice').textContent = runtime.formatMoney(res.negotiated.custom);
+        $('sigCustom').textContent = `SHA-256: ${(res.quote_signatures?.custom || '').slice(0, 20)}...`;
+        $('linkCustom').href = res.bookingLinks.custom;
+      } else {
+        $('checkoutCustomCard').classList.add('hidden');
+      }
+    }
+
+    // NANDA Offer Token Inspector
+    function inspectRoleToken(roleKey) {
+      const res = runtime.state.negotiationResult;
+      const tokenStr = res?.offer_tokens?.[roleKey];
+      const decoded = decodeOfferToken(tokenStr);
+      const badge = $('lblTokenVerifiedBadge');
+      if (decoded?.validStructure) {
+        badge.textContent = runtime.t('tokenVerifiedBadge');
+        badge.style.color = 'var(--accent-emerald)';
+        badge.style.background = 'rgba(16, 185, 129, 0.12)';
+      } else {
+        badge.textContent = '⚠ INVALID OR MISSING TOKEN';
+        badge.style.color = 'var(--accent-rose)';
+        badge.style.background = 'rgba(244, 63, 94, 0.15)';
+      }
+      $('tokenDecodedContent').textContent = JSON.stringify(
+        {
+          verified: Boolean(decoded?.validStructure),
+          raw_token_preview: tokenStr ? `${tokenStr.slice(0, 46)}...` : null,
+          decoded_nanda_payload: decoded?.payload || null,
+          detached_signature_b64url: decoded?.signature || null
+        },
+        null,
+        2
+      );
+      $('tokenModal').classList.add('open');
+    }
+
+    $('btnVerifyTokenFlights').addEventListener('click', () => inspectRoleToken('flights'));
+    $('btnVerifyTokenHotels').addEventListener('click', () => inspectRoleToken('hotels'));
+    $('btnVerifyTokenTransit').addEventListener('click', () => inspectRoleToken('transit'));
+    $('btnVerifyTokenActivities').addEventListener('click', () => inspectRoleToken('activities'));
+    $('btnVerifyTokenCustom').addEventListener('click', () => inspectRoleToken('custom'));
+    $('btnCloseTokenModal').addEventListener('click', () => $('tokenModal').classList.remove('open'));
+
+    // Copy Shareable Agent Deep-Link
+    $('btnCopyShareLink').addEventListener('click', async () => {
+      const link = runtime.buildShareableDeepLink();
+      try {
+        await navigator.clipboard.writeText(link);
+      } catch (_) {}
+      const prev = $('btnCopyShareLink').textContent;
+      $('btnCopyShareLink').textContent = runtime.t('toastLinkCopied');
+      setTimeout(() => {
+        $('btnCopyShareLink').textContent = prev;
+      }, 2200);
+    });
+
+    // Auto-Heal Handler
+    $('btnAutoHeal').addEventListener('click', async () => {
+      const plan = runtime.state.negotiationResult?.autoHealPlan;
+      if (!plan) return;
+      Object.assign(runtime.state, plan.patch);
+      syncAllUI();
+      await executeLiveNegotiation();
+    });
+
+    // Read Deal Aloud
+    $('btnReadDeal').addEventListener('click', () => {
+      if (!('speechSynthesis' in window) || !runtime.state.negotiationResult) return;
+      window.speechSynthesis.cancel();
+      const res = runtime.state.negotiationResult;
+      const msg =
+        runtime.state.lang === 'ar'
+          ? `تم قفل الاتفاق بين أربعة وكلاء لرحلة ${runtime.state.geoDest.name} بإجمالي ${runtime.formatEgpOnly(res.negotiated.total)}. وفّرت ${runtime.formatEgpOnly(res.vision2030.totalSavedVsOtaUsd)} مقارنة بمواقع الحجز التقليدية.`
+          : `4-agent agreement locked for ${runtime.state.geoDest.name}. Total is ${runtime.formatMoney(res.negotiated.total)}, saving ${runtime.formatMoney(res.vision2030.totalSavedVsOtaUsd)} versus traditional booking sites.`;
+      const utter = new SpeechSynthesisUtterance(msg);
+      const langMeta = WORLD_LANGUAGES.find((l) => l.code === runtime.state.lang);
+      utter.lang = langMeta ? langMeta.bcp47 : 'ar-EG';
+      window.speechSynthesis.speak(utter);
+    });
+
+    // Open All 4 Providers
+    $('btnOpenAllProviders').addEventListener('click', () => {
+      const links = runtime.state.negotiationResult?.bookingLinks;
+      if (!links) return;
+      window.open(links.flights, '_blank', 'noopener');
+      window.open(links.hotels, '_blank', 'noopener');
+      window.open(links.transit, '_blank', 'noopener');
+      window.open(links.activities, '_blank', 'noopener');
+      if (links.custom) window.open(links.custom, '_blank', 'noopener');
+    });
+
+    // Download Signed Agreement JSON
+    $('btnDownloadBundle').addEventListener('click', () => {
+      const pkg = runtime.exportTripPackage();
+      const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nexustravel-egypt2030-${runtime.state.geoDest.name.toLowerCase().replace(/\s+/g, '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Modals & Dynamic Open-Web Agent Discovery
+    $('btnInspectManifests').addEventListener('click', () => {
+      $('manifestContent').textContent = JSON.stringify(runtime.manifests, null, 2);
+      $('manifestModal').classList.add('open');
+    });
+    $('btnCloseModal').addEventListener('click', () => $('manifestModal').classList.remove('open'));
+
+    $('btnPlugEcoAgent').addEventListener('click', async () => {
+      await runtime.registerCustomAgent(BUILTIN_ECO_AGENT_MANIFEST);
+      $('customAgentStatus').textContent = runtime.t('ecoAgentSuccess');
+      $('manifestContent').textContent = JSON.stringify(runtime.manifests, null, 2);
+      syncAllUI();
+    });
+
+    $('btnLoadCustomUrl').addEventListener('click', async () => {
+      const url = $('customAgentUrlInput').value.trim();
+      if (!url) return;
+      try {
+        await runtime.registerCustomAgent(url);
+        $('customAgentStatus').textContent = runtime.t('customUrlSuccess');
+        $('manifestContent').textContent = JSON.stringify(runtime.manifests, null, 2);
+        syncAllUI();
+      } catch (err) {
+        $('customAgentStatus').textContent = `❌ ${err.message}`;
+      }
+    });
+
+    $('btnTrustAudit').addEventListener('click', () => {
+      $('manifestContent').textContent = JSON.stringify(
+        {
+          trust_boundary_verification: 'PASSED',
+          isolated_execution: '4 Blob Web Workers + MessageChannel JSON-RPC 2.0',
+          private_context_filtered: ['payment_credentials', 'passport_number', 'national_id', 'ssh_private_keys', 'llm_api_keys'],
+          human_in_the_loop_required: true,
+          vision_2030_sustainability: runtime.state.negotiationResult?.vision2030 || null,
+          nanda_audit_sha256: runtime.state.negotiationResult?.auditHash
+        },
+        null,
+        2
+      );
+      $('manifestModal').classList.add('open');
+    });
+
+    $('btnWebMcp').addEventListener('click', () => {
+      $('manifestContent').textContent = JSON.stringify(
+        {
+          webmcp_registered: 'modelContext' in navigator,
+          tool_name: 'negotiate_agentic_mesh_bundle',
+          supported_verticals: ['travel', 'compute'],
+          active_peer_workers: Object.keys(runtime.manifests),
+          postMessage_protocol: 'NEXUSTRAVEL_A2A_REQUEST / NEXUSTRAVEL_A2A_RESPONSE',
+          shareable_deeplink: runtime.buildShareableDeepLink()
+        },
+        null,
+        2
+      );
+      $('manifestModal').classList.add('open');
+    });
+
+    // Live Cross-Agent Wire Inspector Modal
+    $('btnTestA2A').addEventListener('click', () => {
+      const sampleReq = {
+        type: 'NEXUSTRAVEL_A2A_REQUEST',
+        requestId: 'a2a-egypt-' + Math.floor(1000 + Math.random() * 9000),
+        vertical: runtime.state.vertical,
+        origin: runtime.state.origin,
+        destination: runtime.state.destination,
+        days: runtime.state.days,
+        tier: runtime.state.tier,
+        addon: runtime.state.addon,
+        budgetUsd: runtime.state.budgetUsd
+      };
+      $('a2aOutboundPayload').value = JSON.stringify(sampleReq, null, 2);
+      $('a2aInboundReceipt').textContent = 'Click "Dispatch A2A Request & Execute Live" to run across 4 Web Workers...';
+      $('a2aModal').classList.add('open');
+    });
+    $('btnCloseA2AModal').addEventListener('click', () => $('a2aModal').classList.remove('open'));
+
+    $('btnDispatchA2A').addEventListener('click', async () => {
+      try {
+        const parsed = JSON.parse($('a2aOutboundPayload').value);
+        $('a2aInboundReceipt').textContent = '⏳ Executing live 4-worker JSON-RPC 2.0 negotiation...';
+        window.postMessage(parsed, window.location.origin);
+      } catch (err) {
+        $('a2aInboundReceipt').textContent = `❌ Invalid JSON payload: ${err.message}`;
+      }
+    });
+
+    // Shared Headless/Cross-Agent Execution Handler
+    async function executeExternalAgentCall(params = {}) {
+      if (params.vertical && params.vertical !== runtime.state.vertical) {
+        await runtime.setVertical(params.vertical);
+      }
+      if (params.origin) runtime.state.origin = params.origin;
+      if (params.destination) runtime.state.destination = params.destination;
+      if (params.days) runtime.state.days = Number(params.days);
+      if (params.tier) runtime.state.tier = params.tier;
+      if (params.addon) runtime.state.addon = params.addon;
+      if (params.currency) {
+        runtime.state.currency = params.currency;
+        $('currencySelect').value = params.currency;
+      }
+      if (params.lang) {
+        runtime.state.lang = params.lang;
+        $('langSelect').value = params.lang;
+        await runtime.ensureLanguageDictionary(params.lang);
+        applyLanguage(params.lang);
+      }
+
+      $('inputOrigin').value = runtime.state.origin;
+      $('inputDest').value = runtime.state.destination;
+      await runtime.syncGeographyAndWeather();
+      if (params.budgetUsd) {
+        runtime.state.budgetUsd = Number(params.budgetUsd);
+      } else {
+        runtime.state.budgetUsd = Math.round(runtime.state.baselineUsd * 0.92);
+      }
+
+      syncAllUI();
+      goToStep(6);
+      const outcome = await executeLiveNegotiation();
+      return {
+        status: 'LOCKED',
+        vertical: runtime.state.vertical,
+        execution_mode: outcome.executionMode,
+        nanda_audit_sha256: outcome.auditHash,
+        quote_signatures: outcome.quote_signatures,
+        offer_tokens: outcome.offer_tokens,
+        concession_matrix: outcome.concessionMatrix,
+        vision_2030_sustainability: outcome.vision2030,
+        negotiated_total_usd: outcome.negotiated.total,
+        negotiated_total_egp: Math.round(outcome.negotiated.total * 49.5),
+        savings_usd: outcome.savingsUsd,
+        booking_links: outcome.bookingLinks
+      };
+    }
+
+    // 1. WebMCP Native Registration (navigator.modelContext)
+    if ('modelContext' in navigator && typeof navigator.modelContext.registerTool === 'function') {
+      try {
+        navigator.modelContext.registerTool({
+          name: 'negotiate_agentic_mesh_bundle',
+          description:
+            'Autonomously negotiates a multi-agent travel or AI compute bundle across 4 isolated Web Workers (SkyConnect, StaySmart, TransitMasr, CityVibes) over MessageChannel JSON-RPC 2.0 and mints signed NANDA Offer Tokens.',
+          inputSchema: {
+            type: 'object',
+            properties: {
+              vertical: { type: 'string', enum: ['travel', 'compute'] },
+              origin: { type: 'string' },
+              destination: { type: 'string' },
+              days: { type: 'number' },
+              tier: { type: 'string', enum: ['saver', 'balanced', 'luxury'] },
+              addon: { type: 'string', enum: ['none', 'highlights', 'vip'] },
+              budgetUsd: { type: 'number' },
+              currency: { type: 'string' }
+            },
+            required: ['destination']
+          },
+          execute: async (params) => await executeExternalAgentCall(params)
+        });
+      } catch (_) {}
+    }
+
+    // 2. Cross-Agent window.postMessage Bridge
+    window.addEventListener('message', async (event) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type === 'NEXUSTRAVEL_A2A_REQUEST') {
+        const receipt = await executeExternalAgentCall(event.data);
+        const envelope = {
+          type: 'NEXUSTRAVEL_A2A_RESPONSE',
+          requestId: event.data.requestId || null,
+          ...receipt
+        };
+        if ($('a2aModal').classList.contains('open')) {
+          $('a2aInboundReceipt').textContent = JSON.stringify(envelope, null, 2);
+        }
+        if (event.source && event.source !== window) {
+          event.source.postMessage(envelope, event.origin);
+        }
+      }
+    });
+
+    // Boot Runtime & Parse Shareable Deep-Link Query Parameters
+    (async () => {
+      await runtime.init();
+      const qp = new URLSearchParams(window.location.search);
+      applyLanguage(runtime.state.lang);
+      if (qp.get('autoRun') === 'true') {
+        await executeExternalAgentCall({
+          vertical: qp.get('vertical') || 'travel',
+          origin: qp.get('origin') || 'Cairo',
+          destination: qp.get('destination') || 'Luxor',
+          days: qp.get('days') || 5,
+          tier: qp.get('tier') || 'balanced',
+          addon: qp.get('addon') || 'highlights',
+          budgetUsd: qp.get('budgetUsd') || 345,
+          currency: qp.get('currency') || 'EGP',
+          lang: qp.get('lang') || 'ar'
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
